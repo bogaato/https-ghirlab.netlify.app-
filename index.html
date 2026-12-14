@@ -100,9 +100,13 @@ h1 span{color:var(--acc)}
 
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .work{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.work .img-wrap{display:flex;flex-direction:column;gap:4px}
-.work .img-wrap img{width:100%;height:200px;object-fit:cover;display:block}
-.work .img-wrap.two img{height:140px}
+.work .img-wrap{position:relative;width:100%;height:200px;overflow:hidden}
+.work .img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s ease,transform .3s ease}
+.work .img-wrap img:first-child{opacity:1;z-index:1}
+.work .img-wrap img:not(:first-child){opacity:0;z-index:0}
+.work .img-wrap:hover img:first-child{opacity:0}
+.work .img-wrap:hover img:nth-child(2){opacity:1;z-index:1}
+.work .img-wrap:has(img:nth-child(2)):hover img:first-child{transform:scale(1.05)}
 .work .txt{padding:18px 20px 22px}
 .work h3{font-size:1.12rem;margin-bottom:6px}
 .work p{color:var(--mut);font-size:15px}
