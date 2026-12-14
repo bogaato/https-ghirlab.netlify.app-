@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GhirLab · Tu pensi, io stampo</title>
-<meta name="description" content="Stampa 3D e modellazione CAD su commissione a Modena e provincia. Ti guido dalla scelta del modello alla consegna.">
+<meta name="description" content="Stampa 3D su file fornito, consulenza tecnica e modellazione CAD su misura a Modena e provincia. Dalla tua richiesta alla consegna.">
 <style>
 /* Font: per non caricare nulla da servizi esterni (privacy), scarica Geist (licenza libera OFL)
    e salvalo come fonts/Geist-Variable.woff2. Se il file manca, il sito usa il font di sistema. */
@@ -45,6 +45,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,15,31,.88);backdrop-f
 
 .hero{padding:80px 0 104px}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+
+.hero-bg{position:relative;padding:100px 0;overflow:hidden}
+.hero-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,31,.7) 0%,rgba(10,15,31,.45) 50%,rgba(10,15,31,.7) 100%);z-index:0}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.35}
+.hero-bg .wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+@media (max-width:980px){.hero-bg{padding:72px 0}}
 h1{font-size:clamp(2.8rem,6.4vw,5rem);line-height:1;letter-spacing:-.045em}
 h1 span{color:var(--acc)}
 .sub{color:var(--mut);font-size:1.15rem;margin-top:24px;max-width:46ch}
@@ -158,19 +165,7 @@ textarea{min-height:110px;resize:vertical}
 .fit[data-s=big] #pr{fill:rgba(248,113,113,.3);stroke:#f87171}
 .fit[data-s=big] p{color:#fca5a5}
 .fit[data-s=ok] p{color:var(--txt)}
-.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.site{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}
-.site.top{border-color:var(--acc-d)}
-.site h3{font-size:1.2rem}
-.site p{color:var(--mut);font-size:15px}
-.site .btn{margin-top:auto;align-self:flex-start}
-.badge2{align-self:flex-start;background:var(--acc);color:#0a0f1f;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:999px}
-.rules{counter-reset:r;list-style:none;padding:0;display:grid;gap:16px;max-width:760px}
-.rules li{counter-increment:r;position:relative;padding-left:48px;color:var(--mut)}
-.rules li::before{content:counter(r);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-weight:600}
-.rules b{color:var(--txt);font-weight:600}
-@media (max-width:980px){.sites{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.sites{grid-template-columns:1fr}.fit{flex-direction:column;align-items:flex-start}}
+@media (max-width:600px){.fit{flex-direction:column;align-items:flex-start}}
 footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--mut);font-size:15.5px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
 footer h4{color:var(--txt);font:600 16px var(--f);margin-bottom:12px}
@@ -212,7 +207,6 @@ footer a:hover{color:var(--acc)}
       <span>Ghir<b>Lab</b></span>
     </a>
     <ul class="links" id="links">
-      <li><a href="#modelli">Trova il modello</a></li>
       <li><a href="#come-funziona">Come funziona</a></li>
       <li><a href="#materiali">Materiali</a></li>
       <li><a href="#lavori">Lavori</a></li>
@@ -230,7 +224,7 @@ footer a:hover{color:var(--acc)}
     <div class="wrap hero-grid">
       <div>
         <h1>Tu pensi.<br><span>Io stampo.</span></h1>
-        <p class="sub">Hai trovato un modello, non sai da dove cominciare o ti serve un pezzo che non esiste? Ti accompagno passo dopo passo, dalla scelta fino alla consegna.</p>
+        <p class="sub">Hai già un file 3D, un'esigenza da risolvere o ti serve un pezzo che non esiste? Ti accompagno passo dopo passo: stampa su file tuo, consulenza tecnica o progettazione CAD su misura, fino alla consegna.</p>
         <div class="cta-row">
           <a class="btn btn-pri" href="#richiedi">Inizia la tua richiesta</a>
           <a class="btn btn-sec" href="#come-funziona">Come funziona</a>
@@ -256,13 +250,17 @@ footer a:hover{color:var(--acc)}
       </figure>
     </div>
   </section>
-  <section>
+  <section class="hero-bg">
+    <video class="hero-video" autoplay muted loop playsinline poster="immagini/hero-poster.jpg" aria-hidden="true">
+      <source src="immagini/hero-printer.mp4" type="video/mp4">
+      <source src="immagini/hero-printer.webm" type="video/webm">
+    </video>
     <div class="wrap">
       <div class="sec-head"><h2>Da dove vuoi partire?</h2><p class="lead">Scegli la strada che ti somiglia di più: in ogni caso ti guido io, senza che tu debba sapere nulla di stampa 3D.</p></div>
       <div class="opts">
-        <a class="opt" href="#richiedi" data-goal="link"><h3>Ho già trovato il modello</h3><p>Mi mandi il link o il file e preparo io la stampa.</p></a>
-        <a class="opt" href="#richiedi" data-goal="aiuto"><h3>Non so cosa scegliere</h3><p>Rispondi a tre domande: ti consiglio materiale e dove cercare.</p></a>
-        <a class="opt" href="#richiedi" data-goal="misura"><h3>Mi serve un pezzo su misura</h3><p>Lo progettiamo insieme, partendo da misure e schizzo.</p></a>
+        <a class="opt" href="#richiedi" data-goal="file"><h3>Ho già il file 3D</h3><p>Carica il tuo file STL, 3MF o STEP e preparo io la stampa.</p></a>
+        <a class="opt" href="#richiedi" data-goal="aiuto"><h3>Cerco una soluzione per un'esigenza</h3><p>Spiegami cosa ti serve e dove va usato: ti consiglio materiale e fattibilità e ti invio una proposta.</p></a>
+        <a class="opt" href="#richiedi" data-goal="misura"><h3>Mi serve un pezzo su misura</h3><p>Lo progettiamo insieme partendo da misure, foto o schizzo.</p></a>
       </div>
     </div>
   </section>
@@ -274,7 +272,7 @@ footer a:hover{color:var(--acc)}
     <div class="wrap">
       <div class="sec-head"><h2>Come funziona, in tre passaggi</h2><p class="lead">Niente moduli infiniti e niente sorprese sul prezzo: ci parliamo, decidiamo insieme e poi stampo.</p></div>
       <div class="steps">
-        <article class="step"><span class="n">1</span><h3>Scegli o descrivi</h3><p>Dalla pagina Richiedi scegli la tua strada. Con un modello già trovato mi mandi link o file; se non sai cosa scegliere ti guido io; se serve un pezzo su misura mi racconti cosa deve fare.</p></article>
+        <article class="step"><span class="n">1</span><h3>Scegli o descrivi</h3><p>Dalla pagina Richiedi scegli la tua strada: hai già il file 3D, cerchi una soluzione per un'esigenza o ti serve un pezzo progettato su misura.</p></article>
         <article class="step"><span class="n">2</span><h3>Valutazione e stima gratuita</h3><p>Controllo la fattibilità, scelgo con te materiale e colore adatti e ti dico subito costo e tempi, senza impegno. Ti confermo anche la disponibilità del colore.</p></article>
         <article class="step"><span class="n">3</span><h3>Stampa e consegna</h3><p>Realizzo il pezzo con stampa 3D di precisione, controllo il risultato e te lo consegno a mano in zona o lo spedisco.</p></article>
       </div>
@@ -284,9 +282,9 @@ footer a:hover{color:var(--acc)}
     <div class="wrap">
       <div class="sec-head"><h2>Cosa mi serve da te</h2><p class="lead">Più la richiesta è precisa, meno ci scriviamo e prima parto.</p></div>
       <div class="steps">
-        <article class="step"><h3>Con un modello già trovato</h3><ul><li>Il link del modello, oppure il file</li><li>Il formato migliore è il 3MF (scaricabile da MakerWorld)</li><li>Materiale e colore, se hai preferenze</li></ul></article>
-        <article class="step"><h3>Se non sai cosa scegliere</h3><ul><li>A cosa serve e dove sta</li><li>Se deve reggere sforzi o piegarsi</li><li>Ti dico io materiale e dove cercare</li></ul></article>
-        <article class="step"><h3>Per un pezzo su misura</h3><ul><li>Cosa deve fare e dove va montato</li><li>Misure precise in millimetri</li><li>Uno schizzo o foto, meglio con un righello accanto</li></ul></article>
+        <article class="step"><h3>Hai già il file 3D</h3><ul><li>Il file STL, 3MF o STEP (il 3MF include già le impostazioni di stampa)</li><li>Materiale e colore, se hai preferenze</li></ul></article>
+        <article class="step"><h3>Cerchi una soluzione per un'esigenza</h3><ul><li>A cosa serve e dove sta il pezzo</li><li>Se deve reggere sforzi, piegarsi o stare all'aperto/al caldo</li><li>Ti consiglio io il materiale e ti invio una proposta con stima</li></ul></article>
+        <article class="step"><h3>Pezzo su misura</h3><ul><li>Cosa deve fare e dove va montato</li><li>Misure precise in millimetri</li><li>Uno schizzo, foto o file di riferimento (facoltativo ma utile)</li></ul></article>
       </div>
       <p class="note">Puoi annullare una stampa finché non è partita. Le regole complete sono in <a href="#resi">Resi e annullamenti</a>.</p>
       <div class="cta-row"><a class="btn btn-pri" href="#richiedi">Inizia la tua richiesta</a></div>
@@ -325,7 +323,7 @@ footer a:hover{color:var(--acc)}
     <div class="wrap">
       <div class="sec-head"><h2>Lavori</h2><p class="lead">Sto lavorando ai primi progetti. Quando saranno pronti li troverai qui, con foto reali, materiale usato e una nota tecnica per ognuno.</p></div>
       <div class="grid">
-        <article class="work"><div class="ph"><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M24 4 41 13v22L24 44 7 35V13z"/><path d="M7 13l17 9 17-9M24 22v22"/></svg>In arrivo</div></div><div class="txt"><h3>Stampe da catalogo</h3><p>I primi pezzi stampati da modelli scelti insieme ai clienti.</p></div></article>
+        <article class="work"><div class="ph"><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M24 4 41 13v22L24 44 7 35V13z"/><path d="M7 13l17 9 17-9M24 22v22"/></svg>In arrivo</div></div><div class="txt"><h3>Stampe su file fornito</h3><p>Pezzi stampati da file 3D caricati dai clienti (STL, 3MF, STEP).</p></div></article>
         <article class="work"><div class="ph"><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M8 40V10h10v10h12v20z"/><circle cx="35" cy="13" r="5"/></svg>In arrivo</div></div><div class="txt"><h3>Pezzi su misura</h3><p>Staffe, adattatori e ricambi progettati da zero.</p></div></article>
         <article class="work"><div class="ph"><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="7"/></svg>In arrivo</div></div><div class="txt"><h3>Prove di materiali</h3><p>PLA, PETG, TPU e PLA-CF a confronto.</p></div></article>
       </div>
@@ -335,49 +333,17 @@ footer a:hover{color:var(--acc)}
 </div>
 
 <!-- CHI SONO -->
-<div data-page="chi-sono" data-title="Chi sono" hidden>
+<div data-page=”chi-sono” data-title=”Chi sono” hidden>
   <section>
-    <div class="wrap about-grid">
+    <div class=”wrap about-grid”>
       <div>
         <h2>Chi sono</h2>
-        <p class="about-place">Il nome viene dalla Ghirlandina, la torre di Modena, più “Lab” come laboratorio. Lavoro a Modena e provincia, con consegna a mano; fuori zona spedisco.</p>
+        <p class=”about-place”>Il nome viene dalla Ghirlandina, la torre di Modena, più “Lab” come laboratorio. Lavoro a Modena e provincia, con consegna a mano; fuori zona spedisco.</p>
       </div>
-      <div class="about-text">
+      <div class=”about-text”>
         <p>Non è il classico lavoretto improvvisato in cameretta, ma uno spazio di lavoro dedicato dove curo con attenzione ogni fase: dalla progettazione CAD meccanica alla messa a punto della stampa. Allo stesso tempo non è una grande azienda né una struttura ingessata: il rapporto è diretto, trasparente e su misura.</p>
-        <p>Che tu voglia far stampare un modello preso da MakerWorld o far disegnare da zero un pezzo tecnico, un supporto o un accessorio, seguiamo il progetto in modo concreto, con materiale e parametri scelti in base all’uso reale.</p>
+        <p>Che tu voglia far stampare un tuo file 3D, ricevere una consulenza tecnica per scegliere il materiale giusto, o far disegnare da zero un pezzo tecnico, un supporto o un accessorio, seguiamo il progetto in modo concreto, con materiale e parametri scelti in base all’uso reale.</p>
       </div>
-    </div>
-  </section>
-</div>
-
-<!-- TROVA IL MODELLO -->
-<div data-page="modelli" data-title="Trova il modello" hidden>
-  <section>
-    <div class="wrap">
-      <div class="sec-head"><h2>Dove trovare il modello giusto</h2><p class="lead">Online ci sono migliaia di modelli gratuiti. Questi sono i siti più usati: scegli quello che preferisci, poi incolla qui il link.</p></div>
-      <div class="sites">
-        <article class="site top"><span class="badge2">Il più consigliato</span><h3>MakerWorld</h3><p>Molti modelli sono già provati, con foto di stampe reali e profili di stampa pronti. Puoi scaricare il file 3MF già impostato: è la via più rapida per un risultato sicuro.</p><a class="btn btn-pri btn-sm" href="https://makerworld.com/it" target="_blank" rel="noopener noreferrer">Apri MakerWorld ↗</a></article>
-        <article class="site"><h3>Printables</h3><p>Enorme catalogo gratuito e ben curato, ottimo per pezzi utili, organizer e ricambi.</p><a class="btn btn-sec btn-sm" href="https://www.printables.com/" target="_blank" rel="noopener noreferrer">Apri Printables ↗</a></article>
-        <article class="site"><h3>Thingiverse</h3><p>Il catalogo più vecchio e vasto. La qualità varia molto: leggi bene commenti e foto prima di scegliere.</p><a class="btn btn-sec btn-sm" href="https://www.thingiverse.com/" target="_blank" rel="noopener noreferrer">Apri Thingiverse ↗</a></article>
-        <article class="site"><h3>Thangs</h3><p>Motore di ricerca che cerca modelli in più archivi insieme: utile per confrontare.</p><a class="btn btn-sec btn-sm" href="https://thangs.com/" target="_blank" rel="noopener noreferrer">Apri Thangs ↗</a></article>
-        <article class="site"><h3>Cults3D</h3><p>Design originali e artistici, molti a pagamento. Ottimo per decorazioni e regali.</p><a class="btn btn-sec btn-sm" href="https://cults3d.com/" target="_blank" rel="noopener noreferrer">Apri Cults3D ↗</a></article>
-        <article class="site"><h3>MyMiniFactory</h3><p>Miniature, giochi da tavolo e modelli curati, gratuiti e a pagamento.</p><a class="btn btn-sec btn-sm" href="https://www.myminifactory.com/" target="_blank" rel="noopener noreferrer">Apri MyMiniFactory ↗</a></article>
-      </div>
-    </div>
-  </section>
-  <section>
-    <div class="wrap">
-      <div class="sec-head"><h2>Come scegliere bene</h2><p class="lead">Sei controlli veloci prima di mandarmi il link.</p></div>
-      <ol class="rules">
-        <li><b>Controlla le dimensioni.</b> Il pezzo deve stare in un cubo di circa 25 cm di lato. Se è più grande lo divido in più parti da assemblare: si può fare, ma costa di più.</li>
-        <li><b>Guarda le stampe vere.</b> Fidati delle foto caricate da chi l’ha già stampato, non solo del render di copertina.</li>
-        <li><b>Preferisci il file 3MF.</b> Contiene già le impostazioni di stampa. Va bene anche l’STL.</li>
-        <li><b>Leggi commenti e valutazioni.</b> Dicono subito se il modello stampa bene o dà problemi.</li>
-        <li><b>Controlla la licenza.</b> Se vieta l’uso commerciale non posso stamparlo per te.</li>
-        <li><b>Attenzione ai piatti.</b> Se il modello ha più piatti o parti, scrivi nelle note quali ti servono: più parti significano più tempo e più costo.</li>
-      </ol>
-      <p class="note">Più modelli? Nella richiesta puoi incollare un link per riga. Non trovi nulla di adatto? Lo progettiamo su misura.</p>
-      <div class="cta-row"><a class="btn btn-pri" href="#richiedi" data-goal="link">Ho trovato il modello</a><a class="btn btn-sec" href="#richiedi" data-goal="misura">Mi serve un pezzo su misura</a></div>
     </div>
   </section>
 </div>
@@ -394,9 +360,9 @@ footer a:hover{color:var(--acc)}
           <h3>Da dove vuoi partire?</h3>
           <p class="lead">Scegli la strada che ti somiglia di più.</p>
           <div class="opts">
-            <button type="button" class="opt" data-goal="link"><h3>Ho già trovato il modello</h3><p>Link o file del modello da stampare.</p></button>
-            <button type="button" class="opt" data-goal="aiuto"><h3>Non so cosa scegliere</h3><p>Ti guido a scegliere modello e materiale.</p></button>
-            <button type="button" class="opt" data-goal="misura"><h3>Mi serve un pezzo su misura</h3><p>Lo progettiamo insieme da misure e schizzo.</p></button>
+            <button type="button" class="opt" data-goal="file"><h3>Ho già il file 3D</h3><p>Carica il tuo file STL, 3MF o STEP e preparo io la stampa.</p></button>
+            <button type="button" class="opt" data-goal="aiuto"><h3>Cerco una soluzione per un'esigenza</h3><p>Spiegami cosa ti serve e dove va usato: ti consiglio materiale e fattibilità e ti invio una proposta.</p></button>
+            <button type="button" class="opt" data-goal="misura"><h3>Mi serve un pezzo su misura</h3><p>Lo progettiamo insieme partendo da misure, foto o schizzo.</p></button>
           </div>
         </div>
 
@@ -411,20 +377,12 @@ footer a:hover{color:var(--acc)}
             </div>
             <div class="f"><label for="qc">Cosa deve fare?</label><select id="qc"><option value="">Scegli…</option><option value="normale">Resta fermo, nessuno sforzo</option><option value="forza">Deve reggere pesi o sforzi</option><option value="flex">Deve piegarsi o assorbire urti</option></select></div>
             <div class="tip reco" id="reco" hidden></div>
-            <div class="tip"><b>Come scegliere un buon modello</b>
-              <ul>
-                <li>Guarda le foto delle stampe fatte da altri utenti, non solo l’immagine di copertina.</li>
-                <li>Controlla le dimensioni: il pezzo deve stare in un cubo di circa 25 cm di lato, altrimenti lo divido in più parti.</li>
-                <li>Leggi i commenti: dicono se il modello stampa bene.</li>
-                <li>Guarda la licenza: se vieta l’uso commerciale potrei non poterlo stampare per te.</li>
-              </ul></div>
-            <div class="f"><label for="cerco">Descrivi in poche parole cosa cerchi (obbligatorio)</label><input id="cerco" name="cerco" maxlength="120" placeholder="Es. supporto per cuffie da scrivania"><span class="err" id="e-cerco"></span><span class="err" id="e-quiz"></span><span class="hint">Non trovi nulla di adatto? <button type="button" class="rvl" data-goal="misura">Passa a «pezzo su misura»</button> e lo progettiamo insieme.</span></div>
+            <div class="f"><label for="cerco">Descrivi la tua esigenza (obbligatorio)</label><textarea id="cerco" name="cerco" maxlength="500" placeholder="Es. mi serve un supporto per fissare un sensore sotto il cruscotto dell’auto, deve resistere al caldo e alle vibrazioni"></textarea><span class="err" id="e-cerco"></span><span class="err" id="e-quiz"></span><span class="hint">Più dettagli dai, meglio posso proporti la soluzione giusta con il materiale adatto.</span></div>
+            <div class="f"><label for="foto_contesto">Foto del contesto o dell’oggetto da sostituire (facoltativo)</label><input id="foto_contesto" name="foto_contesto" type="file" multiple accept="image/*"><span class="hint">Foto di dove va montato il pezzo, o dell’oggetto rotto da sostituire, aiutano a capire l’esigenza.</span></div>
           </div>
 
-          <div data-for="link aiuto">
-            <div class="tip">Non sai dove cercare? <a href="#modelli" target="_blank">Guarda la guida ai modelli</a>: MakerWorld è il sito che consiglio di più.</div>
-            <div class="f"><label for="urls">Link dei modelli (uno per riga)</label><textarea id="urls" name="urls" placeholder="https://makerworld.com/…"></textarea><span class="hint">Accetto link da MakerWorld, Printables, Thingiverse, Thangs, Cults3D e MyMiniFactory.</span><span class="hint" id="urlok" aria-live="polite"></span></div>
-            <div class="f"><label for="file">Oppure il file del modello</label><input id="file" name="file" type="file" multiple accept=".3mf,.stl,.step,.stp,.obj"><span class="hint">Il formato migliore è il 3MF: da MakerWorld lo scarichi già con le impostazioni di stampa. Vanno bene anche STL e STEP. Massimo 10 MB in totale.</span></div>
+          <div data-for="file">
+            <div class="f"><label for="file">Carica il tuo file 3D</label><input id="file" name="file" type="file" multiple accept=".3mf,.stl,.step,.stp,.obj"><span class="hint">Formati accettati: 3MF (consigliato, include le impostazioni di stampa), STL, STEP (.step/.stp), OBJ. Massimo 10 MB in totale.</span></div>
             <span class="err" id="e-modello"></span>
           </div>
 
@@ -441,8 +399,8 @@ footer a:hover{color:var(--acc)}
             <div class="f"><label for="schizzo">Schizzo, foto o file (facoltativo ma utile)</label><input id="schizzo" name="schizzo" type="file" multiple accept="image/*,.pdf,.step,.stp,.stl,.3mf"></div>
             <span class="err" id="e-misure"></span>
           </div>
-          <div data-for="link aiuto misura" id="dimbox">
-            <div class="tip"><b>Misure del pezzo finito (facoltativo per link e aiuto)</b> Il piano di stampa è 256 × 256 × h256 mm: se il pezzo è più grande lo divido in più parti da assemblare (costa un po’ di più). Per i modelli online trovi le misure nella pagina del modello; se ha più parti, indica quella più grande. <span id="dim-hint"></span></div>
+          <div data-for="file aiuto misura" id="dimbox">
+            <div class="tip"><b>Misure del pezzo finito (facoltativo per file e aiuto, obbligatorio per su misura)</b> Il piano di stampa è 256 × 256 × h256 mm: se il pezzo è più grande lo divido in più parti da assemblare (costa un po’ di più). Se hai il file, spesso le misure si leggono dal software; altrimenti indicane una stima. <span id="dim-hint"></span></div>
             <div class="row3">
               <div class="f"><label for="dl">Larghezza (mm)</label><input id="dl" name="dim_l" type="number" min="1" inputmode="numeric" placeholder="Es. 120"></div>
               <div class="f"><label for="dp">Profondità (mm)</label><input id="dp" name="dim_p" type="number" min="1" inputmode="numeric" placeholder="Es. 80"></div>
@@ -475,7 +433,7 @@ footer a:hover{color:var(--acc)}
             <div class="f"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="given-name"><span class="err" id="e-nome"></span></div>
             <div class="f"><label for="contatto">Email o telefono</label><input id="contatto" name="contatto" autocomplete="off"><span class="err" id="e-contatto"></span></div>
           </div>
-          <label class="chk" data-for="link aiuto"><input type="checkbox" id="c-lic" name="licenza"><span>Dichiaro di avere il diritto di far stampare il modello (licenza permette l’uso richiesto).</span></label>
+          <label class="chk" data-for="file aiuto"><input type="checkbox" id="c-lic" name="licenza"><span>Dichiaro di avere il diritto di far stampare il file fornito (licenza permette l’uso richiesto).</span></label>
           <label class="chk"><input type="checkbox" id="c-priv" name="privacy"><span>Ho letto l’<a href="#privacy" target="_blank">informativa privacy</a> e accetto il trattamento dei dati per rispondere alla richiesta.</span></label>
           <label class="chk"><input type="checkbox" id="c-term" name="termini"><span>Ho letto i <a href="#termini" target="_blank">termini di servizio</a>, le <a href="#spedizioni" target="_blank">spedizioni</a> e i <a href="#resi" target="_blank">resi e annullamenti</a>.</span></label>
           <span class="err" id="e-chk"></span>
@@ -502,7 +460,7 @@ footer a:hover{color:var(--acc)}
     <h3>Chi tratta i tuoi dati</h3>
     <p>Titolare del trattamento: <span data-l="titolare"></span>, <span data-l="indirizzo"></span>. Contatto: <span data-l="email"></span>. Sono una persona fisica e non una società.</p>
     <h3>Quali dati raccolgo</h3>
-    <ul><li>Quelli che inserisci nel modulo di richiesta: nome, email o telefono, descrizione, link, file e foto che alleghi, preferenze di materiale, colore e consegna.</li><li>Se scegli la spedizione, l’indirizzo, che ti chiedo solo dopo la conferma della stima.</li><li>Dati tecnici di navigazione (come l’indirizzo IP) registrati dal fornitore di hosting per sicurezza e funzionamento del sito.</li></ul>
+    <ul><li>Quelli che inserisci nel modulo di richiesta: nome, email o telefono, descrizione, file e foto che alleghi, preferenze di materiale, colore e consegna.</li><li>Se scegli la spedizione, l’indirizzo, che ti chiedo solo dopo la conferma della stima.</li><li>Dati tecnici di navigazione (come l’indirizzo IP) registrati dal fornitore di hosting per sicurezza e funzionamento del sito.</li></ul>
     <p>Non uso strumenti di analisi o profilazione e non faccio marketing.</p>
     <h3>Perché li uso e con quale base giuridica</h3>
     <ul><li>Rispondere alla tua richiesta e preparare la stima: misure precontrattuali (art. 6.1.b GDPR).</li><li>Eseguire l’ordine, consegnare e darti assistenza: esecuzione del contratto (art. 6.1.b).</li><li>Rispettare obblighi di legge, ad esempio contabili o fiscali (art. 6.1.c).</li></ul>
@@ -527,7 +485,7 @@ footer a:hover{color:var(--acc)}
     <h3>Cosa usa questo sito</h3>
     <p>Questo sito non usa cookie di profilazione né di analisi statistica e non incorpora social network, mappe o servizi pubblicitari. Memorizza soltanto, nella memoria del tuo browser, la scelta di aver chiuso l’avviso sui cookie: è uno strumento tecnico, non contiene dati personali e non richiede consenso.</p>
     <h3>Servizi e link esterni</h3>
-    <ul><li>Se clicchi su link verso altri siti (per esempio MakerWorld, Printables, Thingiverse), si apre il loro sito, con i loro cookie e le loro informative.</li><li>Quando invii una richiesta, i dati passano dal servizio che inoltra i moduli (<span data-l="moduli"></span>): vedi l’<a href="#privacy">informativa privacy</a>.</li></ul>
+    <ul><li>Quando invii una richiesta, i dati passano dal servizio che inoltra i moduli (<span data-l="moduli"></span>): vedi l’<a href="#privacy">informativa privacy</a>.</li></ul>
     <h3>Come gestirli</h3>
     <p>Puoi cancellare o bloccare i dati del sito dalle impostazioni del tuo browser.</p>
     <h3>Se cambierà qualcosa</h3>
@@ -544,14 +502,14 @@ footer a:hover{color:var(--acc)}
     <p><span data-l="titolare"></span>, <span data-l="indirizzo"></span>, <span data-l="email"></span>. GhirLab è un servizio di stampa 3D e modellazione su richiesta, offerto da un privato a persone e appassionati, senza una struttura aziendale.</p>
     <h3>2. Come si ordina</h3>
     <p>Mi invii la richiesta dal sito e ti rispondo con una stima: costo, tempi, materiale e colore. L’ordine è concluso quando confermi la stima e io confermo l’avvio. Le modalità di pagamento e l’eventuale acconto ti vengono indicati nella stima. I prezzi sono in euro.</p>
-    <h3>3. Modelli di altri autori</h3>
-    <p>Se mi chiedi di stampare un modello trovato online, dichiari di avere il diritto di farlo secondo la licenza dell’autore. Posso rifiutare modelli con licenze che vietano l’uso commerciale o che violano diritti di terzi.</p>
+    <h3>3. File forniti dal cliente</h3>
+    <p>Se mi chiedi di stampare un file 3D che mi fornisci, dichiari di avere il diritto di farlo secondo la licenza dell’autore (se il file è di terzi) o di essere l’autore. Posso rifiutare file con licenze che vietano l’uso commerciale o che violano diritti di terzi.</p>
     <h3>4. Progetti su misura e proprietà dei file</h3>
     <p>I progetti che disegno per te restano di mia proprietà e coperti dal mio diritto d’autore. Ricevi l’oggetto fisico, non i file: non consegno file CAD o 3D (STEP, STL, 3MF e simili) dei miei progetti. Il pezzo è per tuo uso personale e non puoi riprodurlo o farlo riprodurre. Una cessione dei file è possibile solo con un accordo scritto.</p>
     <h3>5. Materiali, colori e tolleranze</h3>
     <p>La stampa FDM ha caratteristiche proprie: linee di strato visibili, piccole differenze di colore tra schermo e realtà, tolleranze dimensionali ridotte ma non nulle. Non sono difetti. Ti consiglio il materiale più adatto all’uso che mi descrivi, ma la scelta finale è tua. I pezzi non sono adatti a usi dove un cedimento metterebbe a rischio le persone (sicurezza, uso medico, parti portanti critiche).</p>
     <h3>6. Cosa non stampo</h3>
-    <p>Armi o parti di armi, oggetti illeciti o pericolosi, e modelli che violano marchi, brevetti o diritti d’autore.</p>
+    <p>Armi o parti di armi, oggetti illeciti o pericolosi, e file che violano marchi, brevetti o diritti d’autore.</p>
     <h3>7. Tempi</h3>
     <p>I tempi indicati nella stima sono previsioni. Ti avviso se cambiano. La spedizione dipende anche dal corriere.</p>
     <h3>8. Annullamenti, acconti e resi</h3>
@@ -589,7 +547,7 @@ footer a:hover{color:var(--acc)}
     <h3>Progetti su misura e acconto</h3>
     <p>Per i pezzi progettati da zero ti chiedo un acconto, il cui importo ti indico nella stima in base al tipo di progetto. L’acconto copre il lavoro di progettazione già svolto: se annulli dopo che ho iniziato a progettare, lo trattengo per questo motivo. Se annulli prima che io abbia iniziato, ti viene restituito.</p>
     <h3>Resi</h3>
-    <p>Ogni pezzo viene realizzato apposta per te, con il modello, il materiale e il colore che hai scelto. Per questo non accetto resi né per i progetti su misura né per le stampe da modelli trovati online, quando il pezzo è conforme a quanto ordinato, di buona qualità e senza difetti: li ho realizzati e spediti a mie spese e non posso rivenderli. Per i beni su misura o chiaramente personalizzati la legge esclude il diritto di recesso (art. 59 del Codice del Consumo).</p>
+    <p>Ogni pezzo viene realizzato apposta per te, con il file, il materiale e il colore che hai scelto. Per questo non accetto resi né per i progetti su misura né per le stampe su file forniti dal cliente, quando il pezzo è conforme a quanto ordinato, di buona qualità e senza difetti: li ho realizzati e spediti a mie spese e non posso rivenderli. Per i beni su misura o chiaramente personalizzati la legge esclude il diritto di recesso (art. 59 del Codice del Consumo).</p>
     <h3>Se c’è un problema</h3>
     <p>Se il pezzo arriva rotto, difettoso o diverso da quanto ordinato, scrivimi con delle foto: lo ristampo, lo sostituisco o ti rimborso. La garanzia di conformità prevista dalla legge per i consumatori resta valida.</p>
     <h3>Cosa non è un difetto</h3>
@@ -609,7 +567,7 @@ footer a:hover{color:var(--acc)}
         <p style="margin-top:10px">Zona operativa: <span id="zona"></span>, con consegna a mano; spedizione disponibile.</p>
       </div>
       <div><h4>Il sito</h4><ul>
-        <li><a href="#modelli">Trova il modello</a></li><li><a href="#come-funziona">Come funziona</a></li><li><a href="#materiali">Materiali</a></li><li><a href="#lavori">Lavori</a></li><li><a href="#chi-sono">Chi sono</a></li><li><a href="#richiedi">Richiedi una stima</a></li></ul></div>
+        <li><a href="#come-funziona">Come funziona</a></li><li><a href="#materiali">Materiali</a></li><li><a href="#lavori">Lavori</a></li><li><a href="#chi-sono">Chi sono</a></li><li><a href="#richiedi">Richiedi una stima</a></li></ul></div>
       <div><h4>Informazioni legali</h4><ul>
         <li><a href="#termini">Termini di servizio</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#cookie">Cookie</a></li><li><a href="#spedizioni">Spedizioni</a></li><li><a href="#resi">Resi e annullamenti</a></li></ul></div>
     </div>
@@ -686,9 +644,9 @@ $('#ok').onclick = () => { try { localStorage.setItem('ghirlab-ok', '1'); } catc
 // ---- percorso guidato ----
 const form = $('#form'), out = $('#out'), panes = [...form.querySelectorAll('.pane')], prog = [...form.querySelectorAll('.prog i')];
 const TITOLI = {
-  link: ['Il tuo modello', 'Incolla il link o carica il file: penso io al resto.'],
-  aiuto: ['Troviamo il modello giusto', 'Rispondi a tre domande e ti dico cosa cercare e con quale materiale.'],
-  misura: ['Raccontami il pezzo', 'Più misure e dettagli mi dai, meglio lo progetto. Uno schizzo vale più di mille parole.']
+  file: ['Il tuo file 3D', 'Carica il file STL, 3MF o STEP: controllo la fattibilità e ti mando la stima.'],
+  aiuto: ['La tua esigenza', 'Rispondi a tre domande e descrivi cosa ti serve: ti consiglio materiale e ti invio una proposta.'],
+  misura: ['Raccontami il pezzo', 'Più misure e dettagli mi dai, meglio lo progetto. Uno schizzo o foto valgono più di mille parole.']
 };
 let goal = '', step = 0;
 function show(n) {
@@ -706,9 +664,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-goal
 $('#back').onclick = () => show(step - 1);
 show(0);
 
-// consiglio materiale + link di ricerca
-const KEY = {gadget: 'desk gadget', casa: 'home organizer', officina: 'tool holder', auto: 'car accessory', ricambio: 'replacement part', hobby: 'hobby model', altro: 'useful gadget'};
-const SITI = [['MakerWorld (consigliato)', q => 'https://makerworld.com/en/search/models?keyword=' + q], ['Printables', q => 'https://www.printables.com/search/models?q=' + q], ['Thingiverse', q => 'https://www.thingiverse.com/search?q=' + q + '&type=things']];
+// consiglio materiale (solo per percorso "aiuto")
 function reco() {
   const u = $('#qa').value, d = $('#qb').value, f = $('#qc').value, box = $('#reco');
   if (!u || !d || !f) { box.hidden = true; return; }
@@ -717,25 +673,14 @@ function reco() {
   else if (d !== 'interno' || (f === 'forza' && d !== 'interno')) { m = 'PETG'; why = 'regge meglio di PLA a caldo, umidità e urti.'; }
   else if (f === 'forza') { m = 'PLA-CF'; why = 'è molto rigido e leggero, con finitura opaca: adatto a pezzi che non devono piegarsi.'; }
   else { m = 'PLA'; why = 'è facile da stampare, ha dettagli fini e tanti colori: perfetto per oggetti da interno.'; }
-  const parola = encodeURIComponent($('#cerco').value.trim() || KEY[u]);
-  box.replaceChildren(el('b', {textContent: 'Ti consiglio il ' + m}), el('span', {textContent: ': ' + why + ' Ora cerca un modello e poi incolla qui sotto il link.'}),
-    el('div', {className: 'lk'}, ...SITI.map(([n, f]) => el('a', {className: 'btn btn-sec btn-sm', href: f(parola), target: '_blank', rel: 'noopener noreferrer', textContent: 'Cerca su ' + n + ' ↗'}))));
+  box.replaceChildren(el('b', {textContent: 'Ti consiglio il ' + m}), el('span', {textContent: ': ' + why + ' Ti manderò una proposta con la stima.'}));
   box.hidden = false; $('#materiale').value = m;
 }
 ['qa', 'qb', 'qc'].forEach(id => $('#' + id).addEventListener('change', reco));
 $('#cerco').addEventListener('input', reco);
 
-// controlli automatici: link accettati, misure sul piano, invio
-const OK_HOSTS = ['makerworld.com', 'printables.com', 'thingiverse.com', 'thangs.com', 'cults3d.com', 'myminifactory.com'];
+// controlli automatici: misure sul piano, invio
 const BED = 256;
-const parseUrls = () => $('#urls').value.split('\n').map(s => s.trim()).filter(Boolean);
-function urlStatus(u) {
-  try { const x = new URL(u); if (x.protocol !== 'https:') return false; const h = x.hostname.replace(/^www\./, ''); return OK_HOSTS.some(d => h === d || h.endsWith('.' + d)); } catch (_) { return false; }
-}
-$('#urls').addEventListener('input', () => {
-  const u = parseUrls(), ko = u.filter(x => !urlStatus(x)).length;
-  $('#urlok').textContent = !u.length ? '' : ko ? '✗ ' + ko + (ko > 1 ? ' link non accettati' : ' link non accettato') : '✓ ' + u.length + (u.length > 1 ? ' link riconosciuti' : ' link riconosciuto');
-});
 const dims = () => ['dl', 'dp', 'dh'].map(id => +$('#' + id).value || 0);
 function partsCount() { const d = dims(); return d.every(Boolean) ? d.reduce((n, x) => n * Math.ceil(x / BED), 1) : 1; }
 function fit() {
@@ -768,7 +713,7 @@ function valida1() {
   if (goal === 'misura') {
     $('#e-dim').textContent = d ? '' : 'Inserisci le tre misure del pezzo in millimetri.';
   } else {
-    $('#e-dim').textContent = ''; // nessun errore per link/aiuto
+    $('#e-dim').textContent = '';
   }
   let ok = (goal === 'misura') ? d : true;
   if (goal === 'misura') {
@@ -780,16 +725,15 @@ function valida1() {
   if (goal === 'aiuto') {
     const q = ['qa', 'qb', 'qc'].every(id => $('#' + id).value);
     $('#e-quiz').textContent = q ? '' : 'Rispondi alle tre domande: servono per consigliarti bene.';
-    const c = ck('cerco', 'Scrivi in poche parole cosa cerchi.');
+    const c = ck('cerco', 'Descrivi la tua esigenza.');
     ok = ok && q && c;
   }
-  const urls = parseUrls();
-  let m = '';
-  if (!urls.length && !files) m = 'Aggiungi il link del modello o carica il file.';
-  else if (urls.length > 10) m = 'Massimo 10 link per richiesta.';
-  else if (urls.some(u => !urlStatus(u))) m = 'Accetto link da MakerWorld, Printables, Thingiverse, Thangs, Cults3D e MyMiniFactory. Se il modello è altrove, scarica il file e caricalo qui.';
-  $('#e-modello').textContent = m;
-  return ok && !m;
+  if (goal === 'file') {
+    const f = !!files;
+    $('#e-modello').textContent = f ? '' : 'Carica almeno un file 3D (STL, 3MF, STEP, OBJ).';
+    ok = ok && f;
+  }
+  return ok;
 }
 
 async function invia(f, testo) {
@@ -805,7 +749,7 @@ async function invia(f, testo) {
       const r = await fetch('https://formsubmit.co/ajax/' + dest, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(Object.fromEntries(f))});
       const d = await r.json(); if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || r.status);
     }
-    form.reset(); goal = ''; show(0); fit(); $('#urlok').textContent = '';
+    form.reset(); goal = ''; show(0); fit();
     form.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', 'false'));
     say('Richiesta inviata', 'Grazie! Ho ricevuto tutto: ti rispondo appena posso, al contatto che hai lasciato, con la stima.');
   } catch (err) {
@@ -817,7 +761,7 @@ async function invia(f, testo) {
 (function () {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
-  document.querySelectorAll('.step,.mat,.opt,.work,.site,.card-lg,.sec-head,.track,.rules li').forEach(n => {
+  document.querySelectorAll('.step,.mat,.opt,.work,.card-lg,.sec-head,.track').forEach(n => {
     n.classList.add('rev'); n.style.animationDelay = (Array.from(n.parentNode.children).indexOf(n) % 4) * 80 + 'ms'; io.observe(n);
   });
 })();
@@ -839,14 +783,14 @@ form.addEventListener('submit', e => {
   e.preventDefault(); if (!valida(3)) return;
   const f = new FormData(form), g = k => String(f.get(k) || '').trim();
   const righe = ['Nuova richiesta di stima', '',
-    'Tipo: ' + {link: 'Modello già trovato', aiuto: 'Aiuto nella scelta', misura: 'Pezzo su misura'}[goal],
+    'Tipo: ' + {file: 'File 3D fornito', aiuto: 'Consulenza per esigenza', misura: 'Pezzo su misura'}[goal],
     'Nome: ' + g('nome'), 'Contatto: ' + g('contatto'),
     'Materiale: ' + g('materiale'), 'Colore: ' + (g('colore') || 'nessuna preferenza'),
     'Quantità: ' + g('qta'), 'Consegna: ' + g('consegna')];
-  if (g('urls')) righe.push('Link modelli:', ...g('urls').split('\n').map(s => s.trim()).filter(Boolean).map(s => '- ' + s));
   righe.push('Misure del pezzo (L × P × A mm): ' + g('dim_l') + ' × ' + g('dim_p') + ' × ' + g('dim_h'), 'Parti stimate in base al piano di stampa: ' + partsCount());
   if (goal === 'aiuto') righe.push('Uso: ' + ['qa', 'qb', 'qc'].map(id => $('#' + id).selectedOptions[0].text).join(' / '));
-  if (g('cerco')) righe.push('Cerca: ' + g('cerco'));
+  if (g('cerco')) righe.push('Esigenza: ' + g('cerco'));
+  if (g('foto_contesto')) righe.push('Foto contesto allegate: sì');
   if (g('descr')) righe.push('', 'Descrizione:', g('descr'));
   if (g('misure')) righe.push('', 'Misure (mm):', g('misure'));
   if (g('note')) righe.push('', 'Note:', g('note'));
