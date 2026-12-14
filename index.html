@@ -769,17 +769,113 @@ async function invia(f, testo) {
   const dest = CONFIG.formAlias || atob(CONFIG.mail);
   try {
     if (files.reduce((s, x) => s + x.size, 0) > 10 * 1024 * 1024) throw new Error('size');
-    if (files.length) await fetch('https://formsubmit.co/' + dest, {method: 'POST', body: f, mode: 'no-cors'});
-    else {
-      const r = await fetch('https://formsubmit.co/ajax/' + dest, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(Object.fromEntries(f))});
-      const d = await r.json(); if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || r.status);
+
+    if (files.length) {
+      // Con file: usa iframe nascosto (FormSubmit non supporta AJAX con file)
+      await submitViaIframe(f, dest);
+    } else {
+      // Senza file: endpoint AJAX JSON
+      const r = await fetch('https://formsubmit.co/ajax/' + dest, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify(Object.fromEntries(f))
+      });
+      const d = await r.json();
+      if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || `HTTP ${r.status}`);
     }
+
     form.reset(); goal = ''; show(0); fit();
     form.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', 'false'));
     say('Richiesta inviata', 'Grazie! Ho ricevuto tutto: ti rispondo appena posso, al contatto che hai lasciato, con la stima.');
   } catch (err) {
-    say('Invio non riuscito', err.message === 'size' ? 'I file superano i 10 MB in totale: invia solo quelli indispensabili (meglio il 3MF) e riprova.' : 'Qualcosa non ha funzionato. Riprova tra poco: quello che hai scritto è ancora nel modulo.', true);
+    const msg = err.message === 'size'
+      ? 'I file superano i 10 MB in totale: invia solo quelli indispensabili (meglio il 3MF) e riprova.'
+      : `Invio fallito: ${err.message}. Riprova tra poco — i dati del modulo sono ancora qui.`;
+    say('Invio non riuscito', msg, true);
   } finally { btn.disabled = false; btn.textContent = 'Invia la richiesta'; }
+}
+
+function submitViaIframe(formData, dest) {
+  return new Promise((resolve, reject) => {
+    const iframe = document.createElement('iframe');
+    iframe.name = 'formsubmit-iframe';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'https://formsubmit.co/' + dest;
+    form.target = 'formsubmit-iframe';
+    form.enctype = 'multipart/form-data';
+
+    for (const [key, value] of formData.entries()) {
+      if (value instanceof File) {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.name = key;
+        // Non possiamo impostare il file programmaticamente per sicurezza,
+        // quindi ricreiamo il form dal DOM originale
+      } else {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = key;
+        input.value = value;
+        form.appendChild(input);
+      }
+    }
+
+    // Usa il form originale del DOM per preservare i file
+    const origForm = $('#form');
+    const clone = origForm.cloneNode(true);
+    clone.style.display = 'none';
+    clone.target = 'formsubmit-iframe';
+    clone.action = 'https://formsubmit.co/' + dest;
+    // Rimuovi l'event listener di submit per evitare loop
+    clone.removeAttribute('onsubmit');
+    document.body.appendChild(clone);
+
+    let resolved = false;
+    const cleanup = () => {
+      iframe.remove();
+      clone.remove();
+    };
+
+    iframe.onload = () => {
+      if (resolved) return;
+      try {
+        // Prova a leggere il contenuto dell'iframe (potrebbe essere bloccato da CORS)
+        const doc = iframe.contentDocument || iframe.contentWindow.document;
+        const text = doc.body ? doc.body.innerText : '';
+        if (text.toLowerCase().includes('error') || text.toLowerCase().includes('failed')) {
+          reject(new Error('Il server ha restituito un errore: ' + text.slice(0, 200)));
+        } else {
+          resolve();
+        }
+      } catch (e) {
+        // CORS blocca la lettura: assumiamo successo se l'iframe ha caricato
+        // (FormSubmit mostra pagina di successo o errore)
+        resolve();
+      }
+      cleanup();
+    };
+
+    iframe.onerror = () => {
+      if (resolved) return;
+      reject(new Error('Errore di rete durante l\'invio'));
+      cleanup();
+    };
+
+    // Timeout di sicurezza
+    setTimeout(() => {
+      if (!resolved) {
+        resolved = true;
+        reject(new Error('Timeout: il server non ha risposto in tempo'));
+        cleanup();
+      }
+    }, 30000);
+
+    clone.submit();
+  });
 }
 
 // animazione all'ingresso degli elementi

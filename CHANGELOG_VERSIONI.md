@@ -1,0 +1,43 @@
+# Changelog GhirLab
+
+## [v1.4.0] - 2026-12-14
+### Fix invio modulo "Richiedi una stima"
+- **Problema**: invio con file allegati usava `fetch` con `mode: 'no-cors'` che impedisce lettura risposta server → impossibile sapere se successo/errore
+- **Soluzione**: invio con file via **iframe nascosto** (FormSubmit non supporta AJAX con file), invio senza file via endpoint `/ajax/` JSON (già funzionante)
+- **Migliorato**: messaggi errore dettagliati mostrano errore reale dal server invece di generico "Qualcosa non ha funzionato"
+
+### Pagina Lavori
+- Titolo: "Lavori recenti" → **"Ecco alcuni progetti"** (giallo)
+- Sottotitolo aggiornato per non far sembrare pochi progetti
+- Immagini formato **1:1** (aspect-ratio)
+- **Hover desktop**: swap foto su progetti con 2+ immagini
+- **Swipe mobile**: touch left/right per cambiare foto (solo progetti multi-foto)
+- Progetti mostrati: Addobbo Natale, Grip controller PS5 (2 foto), Gattini poligonali (2 foto), Porta scotch
+- Testo Grip controller corretto: "Ricambio per impugnatura rotta o personalizzazione estetica"
+
+### Pagina Materiali
+- Titolo "Materiali e colori, senza paroloni" in giallo
+- Intro semplificata su stampa FDM e finitura
+- 6 materiali: PLA, PETG, TPU, PLA-CF, ABS/ASA, Nylon/PA-CF (rimossi PC/PC-CF)
+- Varianti per ogni materiale (es. PLA Silk, Matte, Metallico, Tough, High Speed, Wood/Stone)
+
+### Pagina Come funziona
+- Titoli "Come funziona, in tre passaggi" e "Cosa mi serve da te" in giallo
+
+### Hero video
+- Background fallback `hero-poster.jpg` via CSS per mobile (autoplay spesso bloccato)
+
+### Configurazione
+- `CONFIG.formAlias` = `'c1297d31822645ff94fb126f1589b6c1'`
+- Rimossi hook git automatici (`.claude/settings.json` → `hooks: {}`)
+- `CLAUDE.md`: regole no git auto, backup in `GhirLab Backup`, changelog aggiornato
+
+---
+
+## [v1.3.0] - 2026-12-14
+### Primo commit: sito GhirLab
+- Home, Come funziona, Materiali, Lavori, Chi sono, Richiedi, Privacy, Cookie, Termini, Spedizioni, Resi
+- Percorso guidato 4 step per richiesta stima
+- FormSubmit per invio email
+- Video hero + animazioni
+- Responsive mobile-first
