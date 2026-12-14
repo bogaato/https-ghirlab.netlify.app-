@@ -1,16 +1,3 @@
 {
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "git add . && git commit -m \"Aggiornamento automatico sito\" && git push",
-            "timeout": 60000
-          }
-        ]
-      }
-    ]
-  }
+  "hooks": {}
 }
