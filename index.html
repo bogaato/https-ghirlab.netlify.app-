@@ -774,14 +774,26 @@ async function invia(f, testo) {
       // Con file: usa iframe nascosto (FormSubmit non supporta AJAX con file)
       await submitViaIframe(f, dest);
     } else {
-      // Senza file: endpoint AJAX JSON
+      // Senza file: endpoint AJAX - gestisce qualsiasi risposta (JSON, HTML, text)
       const r = await fetch('https://formsubmit.co/ajax/' + dest, {
         method: 'POST',
         headers: {'Content-Type': 'application/json', Accept: 'application/json'},
         body: JSON.stringify(Object.fromEntries(f))
       });
-      const d = await r.json();
-      if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || `HTTP ${r.status}`);
+      // Leggi sempre come text per gestire risposte non-JSON
+      const raw = await r.text();
+      let data = null, parseError = null;
+      try { data = JSON.parse(raw); } catch (e) { parseError = e; data = { raw }; }
+
+      // Considera successo se: HTTP ok E (success===true OPPURE risposta contiene indicatori positivi)
+      const looksSuccess = r.ok && (data.success === true || data.success === 'true' ||
+        (typeof data.raw === 'string' && /success|inviato|grazie|received|submitted/i.test(data.raw)));
+
+      if (!looksSuccess) {
+        // Estrae messaggio utile dalla risposta grezza
+        const msg = data.message || data.error || data.raw || `HTTP ${r.status}`;
+        throw new Error(typeof msg === 'string' ? msg.slice(0, 300) : `HTTP ${r.status}`);
+      }
     }
 
     form.reset(); goal = ''; show(0); fit();
@@ -802,34 +814,14 @@ function submitViaIframe(formData, dest) {
     iframe.style.display = 'none';
     document.body.appendChild(iframe);
 
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = 'https://formsubmit.co/' + dest;
-    form.target = 'formsubmit-iframe';
-    form.enctype = 'multipart/form-data';
-
-    for (const [key, value] of formData.entries()) {
-      if (value instanceof File) {
-        const input = document.createElement('input');
-        input.type = 'file';
-        input.name = key;
-        // Non possiamo impostare il file programmaticamente per sicurezza,
-        // quindi ricreiamo il form dal DOM originale
-      } else {
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = key;
-        input.value = value;
-        form.appendChild(input);
-      }
-    }
-
     // Usa il form originale del DOM per preservare i file
     const origForm = $('#form');
     const clone = origForm.cloneNode(true);
     clone.style.display = 'none';
     clone.target = 'formsubmit-iframe';
     clone.action = 'https://formsubmit.co/' + dest;
+    clone.method = 'POST';
+    clone.enctype = 'multipart/form-data';
     // Rimuovi l'event listener di submit per evitare loop
     clone.removeAttribute('onsubmit');
     document.body.appendChild(clone);
@@ -842,13 +834,20 @@ function submitViaIframe(formData, dest) {
 
     iframe.onload = () => {
       if (resolved) return;
+      resolved = true;
       try {
         // Prova a leggere il contenuto dell'iframe (potrebbe essere bloccato da CORS)
         const doc = iframe.contentDocument || iframe.contentWindow.document;
         const text = doc.body ? doc.body.innerText : '';
-        if (text.toLowerCase().includes('error') || text.toLowerCase().includes('failed')) {
-          reject(new Error('Il server ha restituito un errore: ' + text.slice(0, 200)));
+        const html = doc.body ? doc.body.innerHTML : '';
+        const combined = (text + ' ' + html).toLowerCase();
+
+        // Cerca indicatori di errore nella risposta
+        if (combined.includes('error') || combined.includes('failed') || combined.includes('errore') ||
+            combined.includes('invalid') || combined.includes('captcha') || combined.includes('blocked')) {
+          reject(new Error('Errore server: ' + text.slice(0, 300)));
         } else {
+          // Successo (o non riusciamo a leggere per CORS → assumiamo successo)
           resolve();
         }
       } catch (e) {
@@ -861,6 +860,7 @@ function submitViaIframe(formData, dest) {
 
     iframe.onerror = () => {
       if (resolved) return;
+      resolved = true;
       reject(new Error('Errore di rete durante l\'invio'));
       cleanup();
     };
@@ -869,7 +869,7 @@ function submitViaIframe(formData, dest) {
     setTimeout(() => {
       if (!resolved) {
         resolved = true;
-        reject(new Error('Timeout: il server non ha risposto in tempo'));
+        reject(new Error('Timeout: il server non ha risposto in tempo (30s)'));
         cleanup();
       }
     }, 30000);

@@ -1,5 +1,13 @@
 # Changelog GhirLab
 
+## [v1.4.1] - 2026-12-14
+### Fix robusto invio modulo (risposta server 200 ma non completava)
+- **Problema**: endpoint `/ajax/` rispondeva 200 OK ma con HTML/text invece di JSON valido → `r.json()` falliva o `d.success` non trovato → modulo bloccato
+- **Soluzione**: leggi **sempre come `text`**, prova `JSON.parse()`, fallback su raw text. Successo se: HTTP ok E (`success===true` O testo contiene "success/inviato/grazie/received")
+- **Messaggi errore reali**: estrae `message/error/raw` dalla risposta grezza (fino a 300 char) invece di generico
+- **Iframe file**: migliorato parsing risposta (cerca error/failed/errore/invalid/captcha/blocked in text+HTML), timeout 30s, cleanup garantito
+- **Pulsante sempre sbloccato**: `finally` garantito in entrambi i percorsi
+
 ## [v1.4.0] - 2026-12-14
 ### Fix invio modulo "Richiedi una stima"
 - **Problema**: invio con file allegati usava `fetch` con `mode: 'no-cors'` che impedisce lettura risposta server → impossibile sapere se successo/errore
