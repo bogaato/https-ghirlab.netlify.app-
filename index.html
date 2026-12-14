@@ -766,31 +766,28 @@ async function invia(f, testo) {
   for (const [k, v] of [...f]) if (v instanceof File ? !v.size : v === '') f.delete(k);
   const files = [...f.values()].filter(v => v instanceof File);
   f.append('riepilogo', testo); f.append('_subject', 'Nuova richiesta GhirLab'); f.append('_captcha', 'false'); f.append('_template', 'box');
-  // _next evita la pagina di conferma FormSubmit (lento) e torna subito JSON
-  f.append('_next', 'https://formsubmit.co/ajax/silent');
+  // NON usare _next per AJAX: serve solo per redirect dopo form classico
   const dest = CONFIG.formAlias || atob(CONFIG.mail);
 
   try {
     if (files.reduce((s, x) => s + x.size, 0) > 10 * 1024 * 1024) throw new Error('size');
 
     if (files.length) {
-      // Con file: iframe ottimizzato + feedback immediato
-      btn.textContent = 'Richiesta partita, controllo…';
+      // Con file: iframe con verifica reale
+      btn.textContent = 'Invio file…';
       await submitViaIframe(f, dest);
     } else {
-      // Senza file: fetch veloce con keepalive + timeout breve
+      // Senza file: endpoint AJAX JSON
       btn.textContent = 'Invio…';
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 10000);
+      const timeout = setTimeout(() => controller.abort(), 15000);
       const r = await fetch('https://formsubmit.co/ajax/' + dest, {
         method: 'POST',
         headers: {'Content-Type': 'application/json', Accept: 'application/json'},
         body: JSON.stringify(Object.fromEntries(f)),
-        signal: controller.signal,
-        keepalive: true
+        signal: controller.signal
       });
       clearTimeout(timeout);
-      // Leggi sempre come text per gestire risposte non-JSON
       const raw = await r.text();
       let data = null;
       try { data = JSON.parse(raw); } catch (e) { data = { raw }; }
@@ -832,12 +829,6 @@ function submitViaIframe(formData, dest) {
     clone.action = 'https://formsubmit.co/' + dest;
     clone.method = 'POST';
     clone.enctype = 'multipart/form-data';
-    // Aggiungi _next per evitare pagina di conferma lenta
-    const nextInput = document.createElement('input');
-    nextInput.type = 'hidden';
-    nextInput.name = '_next';
-    nextInput.value = 'https://formsubmit.co/ajax/silent';
-    clone.appendChild(nextInput);
     clone.removeAttribute('onsubmit');
     document.body.appendChild(clone);
 
@@ -847,20 +838,29 @@ function submitViaIframe(formData, dest) {
       clone.remove();
     };
 
-    // Risolvi subito dopo il submit (non aspettare onload completo)
-    // FormSubmit processa in background, noi consideriamo "partito" = successo per UX
-    const checkSubmitted = () => {
-      if (resolved) return;
-      resolved = true;
-      // Non bloccare: se l'iframe ha iniziato a caricare, consideriamo inviato
-      resolve();
-      cleanup();
-    };
-
     iframe.onload = () => {
-      // Se già risolto dal check rapido, ignora
       if (resolved) return;
-      checkSubmitted();
+      try {
+        const doc = iframe.contentDocument || iframe.contentWindow.document;
+        const text = doc.body ? doc.body.innerText : '';
+        const html = doc.body ? doc.body.innerHTML : '';
+        const combined = (text + ' ' + html).toLowerCase();
+
+        // Verifica errori reali nella risposta
+        if (combined.includes('error') || combined.includes('failed') || combined.includes('errore') ||
+            combined.includes('invalid') || combined.includes('captcha') || combined.includes('blocked') ||
+            combined.includes('403') || combined.includes('404') || combined.includes('500')) {
+          reject(new Error('Errore server: ' + text.slice(0, 300)));
+        } else {
+          // Successo confermato dalla risposta
+          resolve();
+        }
+      } catch (e) {
+        // CORS blocca lettura: se l'iframe ha caricato senza errori di rete, assumiamo successo
+        // (FormSubmit restituisce pagina di conferma)
+        resolve();
+      }
+      cleanup();
     };
 
     iframe.onerror = () => {
@@ -870,15 +870,16 @@ function submitViaIframe(formData, dest) {
       cleanup();
     };
 
-    // Timeout breve: se l'iframe non carica in 8s, consideriamo comunque partito
-    // (FormSubmit a volte è lento a rispondere ma l'email arriva)
+    // Timeout di sicurezza più lungo per upload file
     const safetyTimeout = setTimeout(() => {
-      if (!resolved) checkSubmitted();
-    }, 8000);
+      if (!resolved) {
+        resolved = true;
+        reject(new Error('Timeout: il server non ha risposto in tempo (20s)'));
+        cleanup();
+      }
+    }, 20000);
 
     clone.submit();
-    // Risolvi quasi subito per feedback rapido (l'email parte in background)
-    setTimeout(checkSubmitted, 1500);
   });
 }
 

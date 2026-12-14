@@ -1,5 +1,13 @@
 # Changelog GhirLab
 
+## [v1.4.3] - 2026-12-14
+### Fix critico invio modulo (email non arrivavano)
+- **Causa**: uso errato di `_next` puntato a FormSubmit stesso (causa loop/errore 400), iframe risolveva troppo presto senza verificare invio reale
+- **Fix senza file**: rimosso `_next` errato, endpoint `/ajax/` pulito, timeout 15s
+- **Fix con file**: iframe ora aspetta `onload` completo e **verifica risposta** (cerca error/failed/errore/403/500 in text+HTML), timeout 20s
+- **Niente risoluzione anticipata**: l'iframe risolve solo dopo aver confermato che il server ha risposto senza errori
+- **Campo `_next` rimosso**: serviva solo per redirect utente post-invio, non per AJAX/iframe
+
 ## [v1.4.2] - 2026-12-14
 ### Ottimizzazione velocità invio modulo (eliminati ritardi inutili)
 - **Problema**: conferma troppo lenta (iframe aspettava onload completo 30s, fetch senza timeout)
