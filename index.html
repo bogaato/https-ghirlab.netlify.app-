@@ -297,19 +297,41 @@ footer a:hover{color:var(--acc)}
   <section>
     <div class="wrap">
       <div class="sec-head"><h2>Materiali e colori, senza paroloni</h2><p class="lead">Se non sai quale scegliere, nessun problema: dimmi a cosa serve il pezzo e ti consiglio io.</p></div>
+
+      <div class="prose" style="margin-bottom:32px; max-width:72ch;">
+        <h3>Come funziona la stampa 3D FDM e che finitura aspettarsi</h3>
+        <p>Uso la tecnologia <b>FDM (Fused Deposition Modeling)</b>: il filamento plastico viene fuso e depositato strato su strato (tipicamente 0,1–0,2 mm). Il risultato ha <b>linee di strato visibili</b> — è la natura del processo, non un difetto. Su curve e superfici inclinate si vede l’effetto "a scalini". La finitura superficiale dipende dal materiale, dall’altezza strato e dall’orientamento in stampa. Posso carteggiare o verniciare su richiesta (costo extra), ma di default il pezzo esce grezzo dalla stampante.</p>
+      </div>
+
       <div class="mats">
         <article class="mat"><h3>PLA</h3><dl>
           <dt>Quando sceglierlo</dt><dd>Gadget, oggetti da interno, modelli e pezzi dove conta l’estetica.</dd>
-          <dt>Caratteristiche</dt><dd>Facile da stampare, dettagli fini, tanti colori e finiture. Si deforma col caldo (meglio non lasciarlo in auto al sole) e regge poco gli urti forti.</dd></dl></article>
+          <dt>Caratteristiche</dt><dd>Facile da stampare, dettagli fini, tanti colori e finiture. Si deforma col caldo (meglio non lasciarlo in auto al sole) e regge poco gli urti forti.</dd>
+          <dt>Varianti principali</dt><dd><b>PLA Silk</b> (lucido/serico, bell’effetto estetico), <b>PLA Matte</b> (opaco, nasconde le linee di strato), <b>PLA Metallico</b> (effetto metallo, con particelle), <b>PLA Tough</b> (più resistente agli urti), <b>PLA High Speed</b> (stampa veloce), <b>PLA Wood/Stone</b> (effetto legno/pietra con polveri naturali).</dd></dl></article>
         <article class="mat"><h3>PETG</h3><dl>
           <dt>Quando sceglierlo</dt><dd>Uso tecnico, pezzi per auto e per l’esterno, oggetti che prendono urti o stanno al caldo moderato.</dd>
-          <dt>Caratteristiche</dt><dd>Più tenace e resistente a caldo e umidità del PLA. Un po’ meno rigido.</dd></dl></article>
+          <dt>Caratteristiche</dt><dd>Più tenace e resistente a caldo e umidità del PLA. Un po’ meno rigido. Buona adesione tra strati.</dd>
+          <dt>Varianti principali</dt><dd><b>PETG Standard</b> (trasparente o colorato), <b>PETG-CF</b> (con fibra di carbonio, più rigido), <b>PETG-ESD</b> (antistatico per elettronica), <b>PETG High Temp</b> (resiste fino a ~100°C).</dd></dl></article>
         <article class="mat"><h3>TPU</h3><dl>
           <dt>Quando sceglierlo</dt><dd>Parti flessibili o che devono assorbire urti: piedini antiscivolo, guarnizioni, protezioni.</dd>
-          <dt>Caratteristiche</dt><dd>Gommoso ed elastico, resiste bene all’usura. Dettagli meno netti e stampa più lenta.</dd></dl></article>
+          <dt>Caratteristiche</dt><dd>Gommoso ed elastico, resiste bene all’usura. Dettagli meno netti e stampa più lenta. Shore tipici: 85A–95A.</dd>
+          <dt>Varianti principali</dt><dd><b>TPU 95A</b> (standard, buon compromesso), <b>TPU 85A</b> (più morbido, tipo gomma), <b>TPU 98A</b> (più rigido, simile a nylon flessibile), <b>TPU High Flow</b> (stampa più veloce).</dd></dl></article>
         <article class="mat"><h3>PLA-CF</h3><dl>
           <dt>Quando sceglierlo</dt><dd>Pezzi rigidi e leggeri che non devono piegarsi: supporti, staffe, componenti tecnici da interno.</dd>
-          <dt>Caratteristiche</dt><dd>PLA con fibra di carbonio: molto rigido, finitura opaca. È più fragile agli urti e sensibile al caldo, come il PLA.</dd></dl></article>
+          <dt>Caratteristiche</dt><dd>PLA con fibra di carbonio: molto rigido, finitura opaca tecnica. È più fragile agli urti e sensibile al caldo, come il PLA. Usura l’ugello in ottone (uso acciaio temprato).</dd>
+          <dt>Varianti principali</dt><dd><b>PLA-CF Standard</b> (~10-15% fibra carbonio), <b>PLA-CF High Modulus</b> (più fibra, ancora più rigido).</dd></dl></article>
+        <article class="mat"><h3>ABS / ASA</h3><dl>
+          <dt>Quando sceglierlo</dt><dd>Pezzi per esterno (ASA), componenti che scaldano, parti che vanno levigate ad acetone (ABS).</dd>
+          <dt>Caratteristiche</dt><dd>Resistenti a caldo e UV (ASA), levigabili a vapore di acetone per finitura lucida. Richiedono camera riscaldata e ventilazione; ritiro elevato.</dd>
+          <dt>Varianti principali</dt><dd><b>ABS Standard</b>, <b>ASA</b> (stabile ai UV, per esterno), <b>ABS-CF</b> (con fibra carbonio), <b>ABS-Kevlar</b> (alta tenacità).</dd></dl></article>
+        <article class="mat"><h3>Nylon (PA) / PA-CF</h3><dl>
+          <dt>Quando sceglierlo</dt><dd>Ingranaggi, cuscinetti, parti soggette a sfregamento, componenti strutturali.</dd>
+          <dt>Caratteristiche</dt><dd>Altissima tenacità, basso attrito, resiste a caldo e chimici. Igroscopico (assorbe umidità): va essiccato prima di stampare. PA-CF aggiunge rigidità dimensionale.</dd>
+          <dt>Varianti principali</dt><dd><b>PA6/PA66</b> (nylon puro), <b>PA-CF</b> (fibra carbonio, molto rigido), <b>PA-GF</b> (fibra vetro), <b>PA12</b> (meno igroscopico).</dd></dl></article>
+        <article class="mat"><h3>PC / PC-CF</h3><dl>
+          <dt>Quando sceglierlo</dt><dd>Massima resistenza al caldo (fino a 110-130°C), pezzi strutturali spinti.</dd>
+          <dt>Caratteristiche</dt><dd>Policarbonato: durissimo, trasparente nativamente, serve camera calda e ugello acciaio. PC-CF più facile da stampare e più rigido.</dd>
+          <dt>Varianti principali</dt><dd><b>PC Puro</b>, <b>PC-CF</b> (fibra carbonio), <b>PC-ABS</b> (compromesso stampabilità/resistenza).</dd></dl></article>
       </div>
       <p class="note">I colori cambiano da materiale a materiale e dipendono da cosa ho in magazzino in quel momento: prima di procedere ti confermo sempre la disponibilità. Se il colore che vuoi non c’è, ti propongo alternative oppure lo ordino. Puoi chiedere il materiale e il colore che preferisci, anche diversi da questi.</p>
       <div class="cta-row"><a class="btn btn-pri" href="#richiedi">Richiedi una stima</a></div>
@@ -583,7 +605,7 @@ const CONFIG = {
   // Le richieste del modulo arrivano alla tua email tramite FormSubmit (gratuito, senza account).
   // 1) Fai un invio di prova dal sito: ti arriva un'email di attivazione, confermala.
   // 2) Poi FormSubmit ti manda un alias casuale: incollalo in formAlias, così l'email non compare più nel codice.
-  formAlias: '',
+  formAlias: 'c1297d31822645ff94fb126f1589b6c1',
   mail: 'Z2hpcmxhYjA1OUBnbWFpbC5jb20=', // email di destinazione, codificata
   zona: 'Modena e provincia',
   // Dati mostrati nelle pagine legali. L'email si vede solo cliccando su "mostra l'email".
