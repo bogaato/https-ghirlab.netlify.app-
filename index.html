@@ -100,7 +100,9 @@ h1 span{color:var(--acc)}
 
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .work{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.work img{width:100%;height:200px;object-fit:cover;display:block}
+.work .img-wrap{display:flex;flex-direction:column;gap:4px}
+.work .img-wrap img{width:100%;height:200px;object-fit:cover;display:block}
+.work .img-wrap.two img{height:140px}
 .work .txt{padding:18px 20px 22px}
 .work h3{font-size:1.12rem;margin-bottom:6px}
 .work p{color:var(--mut);font-size:15px}
