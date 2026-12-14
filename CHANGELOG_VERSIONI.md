@@ -1,5 +1,14 @@
 # Changelog GhirLab
 
+## [v1.4.4] - 2026-12-14
+### Migrazione da FormSubmit a Web3Forms
+- **Nuovo endpoint**: `https://api.web3forms.com/submit` con `access_key: 4e77d823-8ef8-477b-8efa-423f9160fe08`
+- **Unico invio fetch POST con FormData**: funziona identico sia senza file che con file allegati (niente più iframe, niente più doppio percorso)
+- **Timeout 15s** con `AbortController` per entrambi i casi
+- **Risposta JSON standard**: `{success: true, message: "..."}` / `{success: false, message: "..."}` → messaggio `data.message` mostrato direttamente in pagina
+- **Pulsante sempre sbloccato** in `finally`
+- **Rimossi**: `submitViaIframe()`, campi FormSubmit (`_subject`, `_captcha`, `_template`, `_next`, `formAlias`, `mail` decode), logica doppia AJAX/iframe
+
 ## [v1.4.3] - 2026-12-14
 ### Fix critico invio modulo (email non arrivavano)
 - **Causa**: uso errato di `_next` puntato a FormSubmit stesso (causa loop/errore 400), iframe risolveva troppo presto senza verificare invio reale
