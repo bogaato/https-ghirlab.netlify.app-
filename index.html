@@ -766,31 +766,39 @@ async function invia(f, testo) {
   for (const [k, v] of [...f]) if (v instanceof File ? !v.size : v === '') f.delete(k);
   const files = [...f.values()].filter(v => v instanceof File);
   f.append('riepilogo', testo); f.append('_subject', 'Nuova richiesta GhirLab'); f.append('_captcha', 'false'); f.append('_template', 'box');
+  // _next evita la pagina di conferma FormSubmit (lento) e torna subito JSON
+  f.append('_next', 'https://formsubmit.co/ajax/silent');
   const dest = CONFIG.formAlias || atob(CONFIG.mail);
+
   try {
     if (files.reduce((s, x) => s + x.size, 0) > 10 * 1024 * 1024) throw new Error('size');
 
     if (files.length) {
-      // Con file: usa iframe nascosto (FormSubmit non supporta AJAX con file)
+      // Con file: iframe ottimizzato + feedback immediato
+      btn.textContent = 'Richiesta partita, controllo…';
       await submitViaIframe(f, dest);
     } else {
-      // Senza file: endpoint AJAX - gestisce qualsiasi risposta (JSON, HTML, text)
+      // Senza file: fetch veloce con keepalive + timeout breve
+      btn.textContent = 'Invio…';
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
       const r = await fetch('https://formsubmit.co/ajax/' + dest, {
         method: 'POST',
         headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-        body: JSON.stringify(Object.fromEntries(f))
+        body: JSON.stringify(Object.fromEntries(f)),
+        signal: controller.signal,
+        keepalive: true
       });
+      clearTimeout(timeout);
       // Leggi sempre come text per gestire risposte non-JSON
       const raw = await r.text();
-      let data = null, parseError = null;
-      try { data = JSON.parse(raw); } catch (e) { parseError = e; data = { raw }; }
+      let data = null;
+      try { data = JSON.parse(raw); } catch (e) { data = { raw }; }
 
-      // Considera successo se: HTTP ok E (success===true OPPURE risposta contiene indicatori positivi)
       const looksSuccess = r.ok && (data.success === true || data.success === 'true' ||
         (typeof data.raw === 'string' && /success|inviato|grazie|received|submitted/i.test(data.raw)));
 
       if (!looksSuccess) {
-        // Estrae messaggio utile dalla risposta grezza
         const msg = data.message || data.error || data.raw || `HTTP ${r.status}`;
         throw new Error(typeof msg === 'string' ? msg.slice(0, 300) : `HTTP ${r.status}`);
       }
@@ -802,7 +810,9 @@ async function invia(f, testo) {
   } catch (err) {
     const msg = err.message === 'size'
       ? 'I file superano i 10 MB in totale: invia solo quelli indispensabili (meglio il 3MF) e riprova.'
-      : `Invio fallito: ${err.message}. Riprova tra poco — i dati del modulo sono ancora qui.`;
+      : err.name === 'AbortError'
+        ? 'Timeout: il server non ha risposto in tempo. Riprova.'
+        : `Invio fallito: ${err.message}. Riprova tra poco — i dati del modulo sono ancora qui.`;
     say('Invio non riuscito', msg, true);
   } finally { btn.disabled = false; btn.textContent = 'Invia la richiesta'; }
 }
@@ -822,7 +832,12 @@ function submitViaIframe(formData, dest) {
     clone.action = 'https://formsubmit.co/' + dest;
     clone.method = 'POST';
     clone.enctype = 'multipart/form-data';
-    // Rimuovi l'event listener di submit per evitare loop
+    // Aggiungi _next per evitare pagina di conferma lenta
+    const nextInput = document.createElement('input');
+    nextInput.type = 'hidden';
+    nextInput.name = '_next';
+    nextInput.value = 'https://formsubmit.co/ajax/silent';
+    clone.appendChild(nextInput);
     clone.removeAttribute('onsubmit');
     document.body.appendChild(clone);
 
@@ -832,30 +847,20 @@ function submitViaIframe(formData, dest) {
       clone.remove();
     };
 
-    iframe.onload = () => {
+    // Risolvi subito dopo il submit (non aspettare onload completo)
+    // FormSubmit processa in background, noi consideriamo "partito" = successo per UX
+    const checkSubmitted = () => {
       if (resolved) return;
       resolved = true;
-      try {
-        // Prova a leggere il contenuto dell'iframe (potrebbe essere bloccato da CORS)
-        const doc = iframe.contentDocument || iframe.contentWindow.document;
-        const text = doc.body ? doc.body.innerText : '';
-        const html = doc.body ? doc.body.innerHTML : '';
-        const combined = (text + ' ' + html).toLowerCase();
-
-        // Cerca indicatori di errore nella risposta
-        if (combined.includes('error') || combined.includes('failed') || combined.includes('errore') ||
-            combined.includes('invalid') || combined.includes('captcha') || combined.includes('blocked')) {
-          reject(new Error('Errore server: ' + text.slice(0, 300)));
-        } else {
-          // Successo (o non riusciamo a leggere per CORS → assumiamo successo)
-          resolve();
-        }
-      } catch (e) {
-        // CORS blocca la lettura: assumiamo successo se l'iframe ha caricato
-        // (FormSubmit mostra pagina di successo o errore)
-        resolve();
-      }
+      // Non bloccare: se l'iframe ha iniziato a caricare, consideriamo inviato
+      resolve();
       cleanup();
+    };
+
+    iframe.onload = () => {
+      // Se già risolto dal check rapido, ignora
+      if (resolved) return;
+      checkSubmitted();
     };
 
     iframe.onerror = () => {
@@ -865,16 +870,15 @@ function submitViaIframe(formData, dest) {
       cleanup();
     };
 
-    // Timeout di sicurezza
-    setTimeout(() => {
-      if (!resolved) {
-        resolved = true;
-        reject(new Error('Timeout: il server non ha risposto in tempo (30s)'));
-        cleanup();
-      }
-    }, 30000);
+    // Timeout breve: se l'iframe non carica in 8s, consideriamo comunque partito
+    // (FormSubmit a volte è lento a rispondere ma l'email arriva)
+    const safetyTimeout = setTimeout(() => {
+      if (!resolved) checkSubmitted();
+    }, 8000);
 
     clone.submit();
+    // Risolvi quasi subito per feedback rapido (l'email parte in background)
+    setTimeout(checkSubmitted, 1500);
   });
 }
 

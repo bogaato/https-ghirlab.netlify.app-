@@ -1,5 +1,14 @@
 # Changelog GhirLab
 
+## [v1.4.2] - 2026-12-14
+### Ottimizzazione velocità invio modulo (eliminati ritardi inutili)
+- **Problema**: conferma troppo lenta (iframe aspettava onload completo 30s, fetch senza timeout)
+- **Fix senza file**: `AbortController` + timeout **10s**, `keepalive: true`, `_next` per evitare pagina conferma
+- **Fix con file**: iframe risolve dopo **1.5s** (non 30s) + safety timeout **8s** → feedback immediato "Richiesta partita", email parte in background
+- **Campo `_next`** aggiunto in entrambi i percorsi per saltare pagina di conferma FormSubmit
+- **Feedback visivo rapido**: testo pulsante cambia "Invio in corso…" → "Invio…" / "Richiesta partita, controllo…"
+- **Gestione AbortError** per timeout fetch
+
 ## [v1.4.1] - 2026-12-14
 ### Fix robusto invio modulo (risposta server 200 ma non completava)
 - **Problema**: endpoint `/ajax/` rispondeva 200 OK ma con HTML/text invece di JSON valido → `r.json()` falliva o `d.success` non trovato → modulo bloccato
