@@ -100,7 +100,7 @@ h1 span{color:var(--acc)}
 
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .work{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.work .img-wrap{position:relative;width:100%;height:200px;overflow:hidden}
+.work .img-wrap{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden}
 .work .img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s ease,transform .3s ease}
 .work .img-wrap img:first-child{opacity:1;z-index:1}
 .work .img-wrap img:not(:first-child){opacity:0;z-index:0}
