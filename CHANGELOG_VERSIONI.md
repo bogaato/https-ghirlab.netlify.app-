@@ -1,5 +1,18 @@
 # Changelog GhirLab
 
+## [v1.4.7] - 2026-12-15
+### Link menu e navigazione: ancore locali invece di URL assoluti
+- Tutti i link del menu ("Come funziona", "Materiali", "Lavori", "Chi sono", "Richiedi una stima") ora usano ancore locali (#come-funziona, #materiali, #lavori, #chi-sono, #richiedi) invece di puntare a https://ghirlab.ghirlab059.workers.dev/
+- Stessa modifica applicata a: logo home, CTA hero, card opzioni, link pagine legali, footer, banner cookie
+- Il sito ora funziona correttamente in locale senza redirezionare al sito online
+
+### Modulo "Richiedi una stima": rimosso input file, aggiunto campo link
+- Rimosso `<input type="file">` per allegato file 3D (causava errori su piano Web3Forms Pro)
+- Aggiunto campo testo facoltativo "Link al file 3D (es. Google Drive, WeTransfer, Dropbox, MakerWorld)" con hint per file pesanti o più file
+- Validazione aggiornata: ora controlla presenza del link invece dei file
+- Invio semplificato: solo POST fetch verso `https://api.web3forms.com/submit` con FormData (campi testo, niente file)
+- Rimosso controllo size 10 MB e logica gestione file dal JavaScript
+
 ## [v1.4.6] - 2026-12-15
 ### Sezione "Chi sono" completamente riscritta
 - Testo nuovo che racconta l'identità di GhirLab: né cameretta, né azienda strutturata
