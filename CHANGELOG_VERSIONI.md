@@ -1,5 +1,25 @@
 # Changelog GhirLab
 
+## [v1.4.6] - 2026-12-15
+### Sezione "Chi sono" completamente riscritta
+- Testo nuovo che racconta l'identità di GhirLab: né cameretta, né azienda strutturata
+- Focus su lavoro su commissione, personalizzazione massima, rapporto diretto
+- Legame con Modena, la Ghirlandina, la Motor Valley e la tradizione manifatturiera
+- Garanzia di qualità artigianale su ogni pezzo
+
+### Aggiunti 2 nuovi progetti in Lavori (in cima alla galleria)
+- **Accessori per SKADIS IKEA**: supporti utensili, mensole, ganci e organizer su misura per pannello SKADIS (2 foto)
+- **Supporto caricatore Apple Watch**: base da comodino con passaggio cavo integrato, PLA Silk (2 foto)
+
+### Fix tecnico
+- Corretto `data-page="chi-sono"` (virgolette smart → normali) per fix routing pagina
+
+## [v1.4.5] - 2026-12-15
+### Aggiunti due nuovi progetti in Lavori
+- **Porta controller PS5**: supporto da tavolo per controller DualSense, PETG, design compatto e stabile (2 foto)
+- **Logo PS5 per console**: logo PlayStation 5 da applicare sulla console, PLA Silk, finitura lucida (2 foto)
+- Progetti ora in ordine cronologico inverso (più recenti in alto)
+
 ## [v1.4.4] - 2026-12-14
 ### Migrazione da FormSubmit a Web3Forms
 - **Nuovo endpoint**: `https://api.web3forms.com/submit` con `access_key: 4e77d823-8ef8-477b-8efa-423f9160fe08`
