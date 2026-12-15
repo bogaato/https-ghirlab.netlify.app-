@@ -1,5 +1,12 @@
 # Changelog GhirLab
 
+## [v1.4.8] - 2026-12-15
+### Fix immagini sezione Lavori: rinominati file per risolvere problemi caricamento
+- **Problema**: 14 file immagine in `immagini/` avevano spazi nei nomi (es. `skadis (1).jpg`, `logo ps5  (1).jpg`) → browser non caricavano correttamente in locale o su alcuni server
+- **Fix**: rinominati tutti i 14 file sostituendo spazi con trattini (es. `skadis-1.jpg`, `logo-ps5-1.jpg`, `supporto-apple-watch-1.jpg`, `supporto-controller-1.jpg`, `controller-ps5-1.jpg`, `gattino-poligonale.jpg`, `addobbo-personalizzato-natale.jpg`, `porta-scotch.jpg`)
+- Aggiornati tutti i riferimenti `src` in `index.html` (sezione `#lavori-grid`) con i nuovi nomi
+- File interessati: SKADIS (2), Apple Watch (2), Porta controller (2), Logo PS5 (2), Addobbo Natale, Grip controller PS5 (2), Gattini poligonali (2), Porta scotch
+
 ## [v1.4.7] - 2026-12-15
 ### Link menu e navigazione: ancore locali invece di URL assoluti
 - Tutti i link del menu ("Come funziona", "Materiali", "Lavori", "Chi sono", "Richiedi una stima") ora usano ancore locali (#come-funziona, #materiali, #lavori, #chi-sono, #richiedi) invece di puntare a https://ghirlab.ghirlab059.workers.dev/

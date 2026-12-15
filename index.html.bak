@@ -1,0 +1,1064 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhirLab Â· Tu pensi, io stampo</title>
+<meta name="description" content="Stampa 3D su file fornito, consulenza tecnica e modellazione CAD su misura a Modena e provincia. Dalla tua richiesta alla consegna.">
+<style>
+/* Font: per non caricare nulla da servizi esterni (privacy), scarica Geist (licenza libera OFL)
+   e salvalo come fonts/Geist-Variable.woff2. Se il file manca, il sito usa il font di sistema. */
+@font-face{font-family:'Geist';src:local('Geist'),url('fonts/Geist-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#0a0f1f;--card:#0f1630;--card-h:#141d3a;--line:#1d2645;--line-h:#2a3555;--txt:#f3f5fb;--mut:#9ba5c0;--acc:#f5c211;--acc-d:#b8920e;--acc-glow:rgba(245,194,17,.15);--max:1120px;--f:'Geist',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--txt);font:400 16.5px/1.65 var(--f);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:88px 0;position:relative}
+section+section{border-top:1px solid var(--line)}
+
+/* Sfondi dinamici per sezione - sottili, professionali, animati */
+section::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%,var(--acc-glow) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%,rgba(245,194,17,.08) 0%,transparent 50%),
+    radial-gradient(ellipse 50% 60% at 0% 30%,rgba(245,194,17,.06) 0%,transparent 55%);
+  opacity:.6;
+}
+section .wrap{position:relative;z-index:1}
+
+/* Varianti per sezione specifica */
+#come-funziona::before{
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 20%,var(--acc-glow) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 40% at 80% 80%,rgba(245,194,17,.07) 0%,transparent 50%),
+    linear-gradient(180deg,transparent 40%,rgba(245,194,17,.03) 100%);
+}
+#materiali::before{
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 10%,var(--acc-glow) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 60% at 10% 90%,rgba(245,194,17,.06) 0%,transparent 50%),
+    repeating-linear-gradient(135deg,transparent,transparent 40px,rgba(245,194,17,.015) 40px,rgba(245,194,17,.015) 80px);
+}
+#lavori::before{
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%,var(--acc-glow) 0%,transparent 60%),
+    radial-gradient(circle 30% at 90% 20%,rgba(245,194,17,.1) 0%,transparent 50%),
+    radial-gradient(circle 30% at 10% 80%,rgba(245,194,17,.07) 0%,transparent 50%);
+}
+#chi-sono::before{
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -20%,var(--acc-glow) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 50% at 0% 100%,rgba(245,194,17,.05) 0%,transparent 50%),
+    radial-gradient(ellipse 40% 50% at 100% 100%,rgba(245,194,17,.05) 0%,transparent 50%);
+}
+#richiedi::before{
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 10%,var(--acc-glow) 0%,transparent 55%),
+    linear-gradient(180deg,rgba(245,194,17,.04) 0%,transparent 60%,rgba(245,194,17,.04) 100%);
+}
+
+/* Animazione sottile "respiro" per i glow */
+@keyframes glow-breathe{
+  0%,100%{opacity:.6;transform:scale(1)}
+  50%{opacity:.85;transform:scale(1.02)}
+}
+section::before{animation:glow-breathe 8s ease-in-out infinite}
+
+/* Card con hover piÃ¹ evidente e professionale */
+.card,.mat,.work,.opt,.step,.track,.wiz,.fit,.tip{
+  transition:border-color .25s,box-shadow .25s,transform .2s,background .2s;
+}
+.work:hover,.mat:hover,.opt:hover,.step:hover,.fit:hover{
+  border-color:var(--acc);
+  box-shadow:0 20px 50px -20px rgba(245,194,17,.25),0 0 0 1px var(--acc);
+  transform:translateY(-3px);
+}
+.track:hover{
+  box-shadow:0 40px 90px -40px rgba(245,194,17,.35),0 0 0 1px var(--acc);
+}
+.wiz:hover{border-color:var(--line-h);box-shadow:0 20px 60px -30px rgba(245,194,17,.15)}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.03em}
+h2{font-size:clamp(1.9rem,3.8vw,2.7rem);max-width:20ch}
+.lead{color:var(--mut);max-width:56ch;margin-top:16px}
+.sec-head{margin-bottom:44px;position:relative}
+.sec-head::after{content:"";position:absolute;bottom:-14px;left:0;width:56px;height:3px;background:linear-gradient(90deg,var(--acc),rgba(245,194,17,.3));border-radius:3px}
+.sec-head h2{position:relative;display:inline-block}
+.sec-head h2::before{content:"";position:absolute;left:-16px;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc),0 0 24px var(--acc-glow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font:500 15.5px var(--f);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.btn:active{transform:translateY(1px)}
+.btn-pri{background:var(--acc);color:#0a0f1f}
+.btn-pri:hover{background:#ffd43b}
+.btn:disabled{opacity:.6;cursor:default}
+.btn-sec{border-color:var(--line);color:var(--txt);background:transparent}
+.btn-sec:hover{border-color:var(--acc);color:var(--acc)}
+.btn-sm{padding:8px 16px;font-size:14.5px}
+
+header{position:sticky;top:0;z-index:50;background:rgba(10,15,31,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:600 20px var(--f);text-decoration:none;letter-spacing:-.03em}
+.logo svg{width:23px;height:46px}
+.logo b{color:var(--acc);font-weight:600}
+.links{display:flex;gap:26px;list-style:none;padding:0}
+.links a{text-decoration:none;color:var(--mut);font-weight:500;font-size:15px;transition:color .15s}
+.links a:hover,.links a[aria-current]{color:var(--txt)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--txt);width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px}
+
+.hero{padding:80px 0 104px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+
+.hero-bg{position:relative;padding:100px 0;overflow:hidden;background-image:url('immagini/hero-poster.jpg');background-size:cover;background-position:center}
+.hero-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,31,.7) 0%,rgba(10,15,31,.45) 50%,rgba(10,15,31,.7) 100%);z-index:0}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.35}
+.hero-bg .wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+@media (max-width:980px){.hero-bg{padding:72px 0}}
+h1{font-size:clamp(2.8rem,6.4vw,5rem);line-height:1;letter-spacing:-.045em}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);font-size:1.15rem;margin-top:24px;max-width:46ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.ticks{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:38px;color:var(--mut);font-size:14.5px}
+.ticks li{display:flex;align-items:center;gap:8px}
+.ticks li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.track{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 40px 90px -50px rgba(245,194,17,.25)}
+.track-h{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:13.5px}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.track h3{font-size:1.35rem;margin:18px 0 2px}
+.track .s2{color:var(--mut);font-size:14.5px}
+.bar{height:4px;background:var(--line);border-radius:4px;margin:20px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:4px;transition:width .9s cubic-bezier(.3,.7,.2,1)}
+.track ul{list-style:none;padding:0;margin-top:12px}
+.track li{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line);opacity:.38;transition:opacity .5s;font-size:15px}
+.track li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);transition:all .4s}
+.track li b{margin-left:auto;font-weight:500;font-size:14.5px;white-space:nowrap}
+.track li.on{opacity:1}
+.track li.on::before{border-color:var(--acc);background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.7 9.5 3.6' fill='none' stroke='%230a0f1f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.track small{display:block;color:var(--mut);font-size:13px;margin-top:12px}
+
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:left;color:var(--txt);font:inherit;cursor:pointer;text-decoration:none;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--acc);transform:translateY(-2px)}
+.opt h3{font-size:1.15rem;margin-bottom:6px}
+.opt p{color:var(--mut);font-size:15px}
+.opt[aria-pressed=true]{border-color:var(--acc);background:rgba(245,194,17,.07)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.step{border-top:1px solid var(--line);padding-top:24px}
+.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);font-weight:600;margin-bottom:18px}
+.step h3{font-size:1.25rem;margin-bottom:8px}
+.step p,.step li{color:var(--mut)}
+.step ul{padding-left:18px;margin-top:10px;display:grid;gap:4px}
+
+.mats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.mat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px}
+.mat h3{font-size:1.5rem;margin-bottom:12px}
+.mat dt{font-weight:600;margin-top:14px;font-size:14.5px}
+.mat dd{color:var(--mut);font-size:15.5px;margin-top:3px}
+.note{color:var(--mut);font-size:15px;margin-top:24px;max-width:70ch}
+.note a{color:var(--acc)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.work .img-wrap{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden}
+.work .img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s ease,transform .3s ease}
+.work .img-wrap img:first-child{opacity:1;z-index:1}
+.work .img-wrap img:not(:first-child){opacity:0;z-index:0}
+.work .img-wrap:has(img:nth-child(2)):hover img:first-child{opacity:0;transform:scale(1.05)}
+.work .img-wrap:has(img:nth-child(2)):hover img:nth-child(2){opacity:1;z-index:1}
+.work .txt{padding:18px 20px 22px}
+.work h3{font-size:1.12rem;margin-bottom:6px}
+.work p{color:var(--mut);font-size:15px}
+.ph{display:grid;place-items:center;aspect-ratio:4/3;background:repeating-linear-gradient(0deg,#131a30 0 6px,#0f1527 6px 12px);color:var(--mut);text-align:center;font-size:14px;padding:20px}
+.ph svg{width:48px;height:48px;color:var(--acc-d);margin:0 auto 8px}
+
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.about-text p{font-size:1.14rem;line-height:1.7;max-width:62ch}
+.about-text p+p{margin-top:18px}
+.about-place{margin-top:26px;padding-left:16px;border-left:2px solid var(--acc);color:var(--mut);font-size:15.5px;max-width:42ch}
+
+.wiz{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;max-width:820px;margin:0 auto}
+.prog{display:flex;gap:8px;margin-bottom:26px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.prog i.on{background:var(--acc)}
+.pane h3{font-size:1.45rem;margin-bottom:6px}
+.pane>.lead{margin:0 0 22px}
+.btns{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.tip{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--mut);font-size:15px;margin:16px 0}
+.tip b{color:var(--txt);font-weight:600}
+.tip ul{padding-left:18px;margin-top:8px;display:grid;gap:4px}
+.tip a{color:var(--acc)}
+.reco{border-color:var(--acc-d)}
+.reco .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.f{display:grid;gap:6px;margin-bottom:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label,legend{font-weight:500;font-size:15px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 16px var(--f);transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(245,194,17,.25);background:var(--card-h)}
+input[type=file]{padding:10px;background:var(--card);border-style:dashed}
+input[type=file]:hover{border-color:var(--acc);background:var(--card-h)}
+input[type=file]:focus{border-color:var(--acc);background:var(--card-h);box-shadow:0 0 0 3px rgba(245,194,17,.25)}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--mut);margin-bottom:12px;font-weight:400}
+.chk input{width:auto;margin-top:5px;accent-color:var(--acc)}
+.chk a{color:var(--acc)}
+.err{color:#fca5a5;font-size:14px}
+.hint{color:var(--mut);font-size:14px}
+.out{margin-top:20px;border:1px solid var(--acc-d);border-radius:22px;padding:28px;background:var(--card);display:none;max-width:820px;margin-inline:auto}
+.out.bad{border-color:#c0504d}
+.out.show{display:block}
+.out h3{font-size:1.3rem;margin-bottom:8px}
+.out p{color:var(--mut)}
+
+.prose{max-width:72ch}
+.prose h2{font-size:2rem;margin-bottom:6px}
+.prose h3{font-size:1.15rem;margin:30px 0 6px;letter-spacing:-.01em}
+.prose p,.prose li{color:var(--mut)}
+.prose p{margin-top:10px}
+.prose ul{padding-left:20px;margin-top:10px;display:grid;gap:6px}
+.prose a{color:var(--acc)}
+.upd{font-size:14px}
+.todo{background:rgba(245,194,17,.14);color:var(--acc);padding:0 5px;border-radius:5px}
+
+.rvl{background:none;border:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.rev{opacity:0}
+.rev.in{opacity:1;animation:up .7s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fit{display:flex;gap:18px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+.fit svg{width:112px;height:112px;flex:none}
+.fit p{color:var(--mut);font-size:14.5px}
+.fit .pl{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 4}
+#pr{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .4s cubic-bezier(.3,.7,.2,1);fill:rgba(245,194,17,.3);stroke:var(--acc);stroke-width:1.5}
+.fit[data-s=big] #pr{fill:rgba(248,113,113,.3);stroke:#f87171}
+.fit[data-s=big] p{color:#fca5a5}
+.fit[data-s=ok] p{color:var(--txt)}
+@media (max-width:600px){.fit{flex-direction:column;align-items:flex-start}}
+footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--mut);font-size:15.5px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+footer h4{color:var(--txt);font:600 16px var(--f);margin-bottom:12px}
+footer ul{list-style:none;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--acc)}
+.legal{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;font-size:14px}
+.banner{position:fixed;left:16px;bottom:16px;right:16px;max-width:540px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;z-index:80;display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:14.5px;color:var(--mut);box-shadow:0 20px 60px -20px #000}
+.banner a{color:var(--acc)}
+
+@media (max-width:980px){
+  section{padding:64px 0}
+  .hero-grid,.about-grid,.foot{grid-template-columns:1fr}
+  .hero-grid{gap:44px}
+  .opts,.steps,.mats{grid-template-columns:1fr}
+  .steps{gap:28px}
+  .grid{grid-template-columns:1fr 1fr}
+  .burger{display:block}
+  .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 24px 22px;gap:16px}
+  .links.open{display:flex}
+  .nav .btn-sm{display:none}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .grid,.row{grid-template-columns:1fr}
+  .wiz{padding:22px 18px}
+  .cta-row .btn{flex:1 1 100%}
+  .banner{flex-direction:column;align-items:stretch}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}section::before{animation:none;opacity:.6}}
+
+/* Micro-interazioni pulsanti */
+.btn-pri{position:relative;overflow:hidden}
+.btn-pri::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-100%);transition:transform .4s}
+.btn-pri:hover::after{transform:translateX(100%)}
+
+/* Focus states per accessibilitÃ  */
+a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+
+/* Riduzione movimento: disabilita glow breathe */
+@media (prefers-reduced-motion:reduce){section::before{animation:none;opacity:.6}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home" aria-label="GhirLab, vai alla home">
+      <svg viewBox="0 0 32 64" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 .8v2.4" stroke="#f5c211" stroke-width="1.6"/><path d="M16 3 10.8 14h10.4Z" fill="#f5c211" stroke="#f5c211" stroke-width="1.5"/><path d="M10.5 14h11v10h-11ZM14 14v10M18 14v10" stroke="#fff" stroke-width="1.5"/><rect x="7" y="24" width="18" height="3.5" rx="1" fill="#fff"/><path d="M9.5 27.5V62M22.5 27.5V62" stroke="#fff" stroke-width="2"/><path d="M6 62h20" stroke="#fff" stroke-width="2.5"/><g stroke="#f5c211" stroke-width="1.4"><path d="M11 36v-3a1 1 0 0 1 2 0v3M15 36v-3a1 1 0 0 1 2 0v3M19 36v-3a1 1 0 0 1 2 0v3"/><path d="M12 46v-4a1.2 1.2 0 0 1 2.4 0v4M17.6 46v-4a1.2 1.2 0 0 1 2.4 0v4"/><path d="M14.5 58v-6a1.5 1.5 0 0 1 3 0v6"/></g></svg>
+      <span>Ghir<b>Lab</b></span>
+    </a>
+    <ul class="links" id="links">
+      <li><a href="#come-funziona">Come funziona</a></li>
+      <li><a href="#materiali">Materiali</a></li>
+      <li><a href="#lavori">Lavori</a></li>
+      <li><a href="#chi-sono">Chi sono</a></li>
+    </ul>
+    <a class="btn btn-pri btn-sm" href="#richiedi">Richiedi una stima</a>
+    <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false">â˜°</button>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div data-page="home" data-title="Tu pensi, io stampo">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Tu pensi.<br><span>Io stampo.</span></h1>
+        <p class="sub">Hai giÃ  un file 3D, un'esigenza da risolvere o ti serve un pezzo che non esiste? Ti accompagno passo dopo passo: stampa su file tuo, consulenza tecnica o progettazione CAD su misura, fino alla consegna.</p>
+        <div class="cta-row">
+          <a class="btn btn-pri" href="#richiedi">Inizia la tua richiesta</a>
+          <a class="btn btn-sec" href="#come-funziona">Come funziona</a>
+        </div>
+        <ul class="ticks">
+          <li>Stima gratuita</li>
+          <li>Prezzo e tempi prima di iniziare</li>
+          <li>Consegna a Modena e provincia</li>
+        </ul>
+      </div>
+      <figure class="track" aria-label="Esempio di come ti aggiorno su una stima">
+        <div class="track-h"><span>Esempio di stima</span><span class="live">In corso</span></div>
+        <h3>Staffa su misura</h3>
+        <p class="s2">PETG nero, strati da 0,2 mm</p>
+        <div class="bar"><i></i></div>
+        <ul>
+          <li>FattibilitÃ  controllata<b>ok</b></li>
+          <li>Materiale scelto insieme<b>PETG</b></li>
+          <li>Tempo di stampa stimato<b>2 h 40</b></li>
+          <li>Prezzo comunicato prima<b>senza impegno</b></li>
+        </ul>
+        <small>Ogni passaggio te lo dico prima di stampare. Questo Ã¨ un esempio.</small>
+      </figure>
+    </div>
+  </section>
+  <section class="hero-bg">
+    <video class="hero-video" autoplay muted loop playsinline poster="immagini/hero-poster.jpg" aria-hidden="true">
+      <source src="immagini/hero-printer.mp4" type="video/mp4">
+      <source src="immagini/hero-printer.webm" type="video/webm">
+    </video>
+    <div class="wrap">
+      <div class="sec-head"><h2>Da dove vuoi partire?</h2><p class="lead">Scegli la strada che ti somiglia di piÃ¹: in ogni caso ti guido io, senza che tu debba sapere nulla di stampa 3D.</p></div>
+      <div class="opts">
+        <a class="opt" href="#richiedi" data-goal="file"><h3>Ho giÃ  il file 3D</h3><p>Carica il tuo file STL, 3MF o STEP e preparo io la stampa.</p></a>
+        <a class="opt" href="#richiedi" data-goal="aiuto"><h3>Cerco una soluzione per un'esigenza</h3><p>Spiegami cosa ti serve e dove va usato: ti consiglio materiale e fattibilitÃ  e ti invio una proposta.</p></a>
+        <a class="opt" href="#richiedi" data-goal="misura"><h3>Mi serve un pezzo su misura</h3><p>Lo progettiamo insieme partendo da misure, foto o schizzo.</p></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- COME FUNZIONA -->
+<div data-page="come-funziona" data-title="Come funziona" hidden>
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2 style="color:var(--acc)">Come funziona, in tre passaggi</h2><p class="lead">Niente moduli infiniti e niente sorprese sul prezzo: ci parliamo, decidiamo insieme e poi stampo.</p></div>
+      <div class="steps">
+        <article class="step"><span class="n">1</span><h3>Scegli o descrivi</h3><p>Dalla pagina Richiedi scegli la tua strada: hai giÃ  il file 3D, cerchi una soluzione per un'esigenza o ti serve un pezzo progettato su misura.</p></article>
+        <article class="step"><span class="n">2</span><h3>Valutazione e stima gratuita</h3><p>Controllo la fattibilitÃ , scelgo con te materiale e colore adatti e ti dico subito costo e tempi, senza impegno. Ti confermo anche la disponibilitÃ  del colore.</p></article>
+        <article class="step"><span class="n">3</span><h3>Stampa e consegna</h3><p>Realizzo il pezzo con stampa 3D di precisione, controllo il risultato e te lo consegno a mano in zona o lo spedisco.</p></article>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2 style="color:var(--acc)">Cosa mi serve da te</h2><p class="lead">PiÃ¹ la richiesta Ã¨ precisa, meno ci scriviamo e prima parto.</p></div>
+      <div class="steps">
+        <article class="step"><h3>Hai giÃ  il file 3D</h3><ul><li>Il file STL, 3MF o STEP (il 3MF include giÃ  le impostazioni di stampa)</li><li>Materiale e colore, se hai preferenze</li></ul></article>
+        <article class="step"><h3>Cerchi una soluzione per un'esigenza</h3><ul><li>A cosa serve e dove sta il pezzo</li><li>Se deve reggere sforzi, piegarsi o stare all'aperto/al caldo</li><li>Ti consiglio io il materiale e ti invio una proposta con stima</li></ul></article>
+        <article class="step"><h3>Pezzo su misura</h3><ul><li>Cosa deve fare e dove va montato</li><li>Misure precise in millimetri</li><li>Uno schizzo, foto o file di riferimento (facoltativo ma utile)</li></ul></article>
+      </div>
+      <p class="note">Puoi annullare una stampa finchÃ© non Ã¨ partita. Le regole complete sono in <a href="#resi">Resi e annullamenti</a>.</p>
+      <div class="cta-row"><a class="btn btn-pri" href="#richiedi">Inizia la tua richiesta</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- MATERIALI -->
+<div data-page="materiali" data-title="Materiali" hidden>
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2 style="color:var(--acc)">Materiali e colori, senza paroloni</h2><p class="lead">Se non sai quale scegliere, nessun problema: dimmi a cosa serve il pezzo e ti consiglio io.</p></div>
+
+      <div class="prose" style="margin-bottom:32px; max-width:72ch;">
+        <h3>Come funziona la stampa 3D FDM e che finitura aspettarsi</h3>
+        <p>Uso la tecnologia <b>FDM</b>: il filamento plastico viene fuso e depositato strato su strato. Il risultato ha <b>linee di strato visibili</b> â€” Ã¨ la natura del processo, non un difetto. Su curve e superfici inclinate si vede lâ€™effetto "a scalini".</p>
+      </div>
+
+      <div class="mats">
+        <article class="mat"><h3 style="color:var(--acc)">PLA</h3><dl>
+          <dt>Quando sceglierlo</dt><dd>Gadget, oggetti da interno, modelli e pezzi dove conta lâ€™estetica.</dd>
+          <dt>Caratteristiche</dt><dd>Facile da stampare, dettagli fini, tanti colori e finiture. Si deforma col caldo (meglio non lasciarlo in auto al sole) e regge poco gli urti forti.</dd>
+          <dt>Varianti principali</dt><dd><b>PLA Silk</b> (lucido/serico, bellâ€™effetto estetico), <b>PLA Matte</b> (opaco, nasconde le linee di strato), <b>PLA Metallico</b> (effetto metallo, con particelle), <b>PLA Tough</b> (piÃ¹ resistente agli urti), <b>PLA High Speed</b> (stampa veloce), <b>PLA Wood/Stone</b> (effetto legno/pietra con polveri naturali).</dd></dl></article>
+        <article class="mat"><h3 style="color:var(--acc)">PETG</h3><dl>
+          <dt>Quando sceglierlo</dt><dd>Uso tecnico, pezzi per auto e per lâ€™esterno, oggetti che prendono urti o stanno al caldo moderato.</dd>
+          <dt>Caratteristiche</dt><dd>PiÃ¹ tenace e resistente a caldo e umiditÃ  del PLA. Un poâ€™ meno rigido. Buona adesione tra strati.</dd>
+          <dt>Varianti principali</dt><dd><b>PETG Standard</b> (trasparente o colorato), <b>PETG-CF</b> (con fibra di carbonio, piÃ¹ rigido), <b>PETG-ESD</b> (antistatico per elettronica), <b>PETG High Temp</b> (resiste fino a ~100Â°C).</dd></dl></article>
+        <article class="mat"><h3 style="color:var(--acc)">TPU</h3><dl>
+          <dt>Quando sceglierlo</dt><dd>Parti flessibili o che devono assorbire urti: piedini antiscivolo, guarnizioni, protezioni.</dd>
+          <dt>Caratteristiche</dt><dd>Gommoso ed elastico, resiste bene allâ€™usura. Dettagli meno netti e stampa piÃ¹ lenta. Shore tipici: 85Aâ€“95A.</dd>
+          <dt>Varianti principali</dt><dd><b>TPU 95A</b> (standard, buon compromesso), <b>TPU 85A</b> (piÃ¹ morbido, tipo gomma), <b>TPU 98A</b> (piÃ¹ rigido, simile a nylon flessibile), <b>TPU High Flow</b> (stampa piÃ¹ veloce).</dd></dl></article>
+        <article class="mat"><h3 style="color:var(--acc)">PLA-CF</h3><dl>
+          <dt>Quando sceglierlo</dt><dd>Pezzi rigidi e leggeri che non devono piegarsi: supporti, staffe, componenti tecnici da interno.</dd>
+          <dt>Caratteristiche</dt><dd>PLA con fibra di carbonio: molto rigido, finitura opaca tecnica. Ãˆ piÃ¹ fragile agli urti e sensibile al caldo, come il PLA. Usura lâ€™ugello in ottone (uso acciaio temprato).</dd>
+          <dt>Varianti principali</dt><dd><b>PLA-CF Standard</b> (~10-15% fibra carbonio), <b>PLA-CF High Modulus</b> (piÃ¹ fibra, ancora piÃ¹ rigido).</dd></dl></article>
+        <article class="mat"><h3 style="color:var(--acc)">ABS / ASA</h3><dl>
+          <dt>Quando sceglierlo</dt><dd>Pezzi per esterno (ASA), componenti che scaldano, parti che vanno levigate ad acetone (ABS).</dd>
+          <dt>Caratteristiche</dt><dd>Resistenti a caldo e UV (ASA), levigabili a vapore di acetone per finitura lucida. Richiedono camera riscaldata e ventilazione; ritiro elevato.</dd>
+          <dt>Varianti principali</dt><dd><b>ABS Standard</b>, <b>ASA</b> (stabile ai UV, per esterno), <b>ABS-CF</b> (con fibra carbonio), <b>ABS-Kevlar</b> (alta tenacitÃ ).</dd></dl></article>
+        <article class="mat"><h3 style="color:var(--acc)">Nylon (PA) / PA-CF</h3><dl>
+          <dt>Quando sceglierlo</dt><dd>Ingranaggi, cuscinetti, parti soggette a sfregamento, componenti strutturali.</dd>
+          <dt>Caratteristiche</dt><dd>Altissima tenacitÃ , basso attrito, resiste a caldo e chimici. Igroscopico (assorbe umiditÃ ): va essiccato prima di stampare. PA-CF aggiunge rigiditÃ  dimensionale.</dd>
+          <dt>Varianti principali</dt><dd><b>PA6/PA66</b> (nylon puro), <b>PA-CF</b> (fibra carbonio, molto rigido), <b>PA-GF</b> (fibra vetro), <b>PA12</b> (meno igroscopico).</dd></dl></article>
+      </div>
+      <p class="note">I colori cambiano da materiale a materiale e dipendono da cosa ho in magazzino in quel momento: prima di procedere ti confermo sempre la disponibilitÃ . Se il colore che vuoi non câ€™Ã¨, ti propongo alternative oppure lo ordino. Puoi chiedere il materiale e il colore che preferisci, anche diversi da questi.</p>
+      <div class="cta-row"><a class="btn btn-pri" href="#richiedi">Richiedi una stima</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- LAVORI -->
+<div data-page="lavori" data-title="Lavori" hidden>
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2 style="color:var(--acc)">Ecco alcuni progetti</h2><p class="lead">Qui sotto una selezione dei lavori realizzati: decorazioni, ricambi, accessori ergonomici e organizer. Ne ho stampati molti altri â€” la galleria si aggiorna nel tempo.</p></div>
+      <div class="grid" id="lavori-grid">
+        <article class="work"><div class="img-wrap"><img src="immagini/skadis (1).jpg" alt="Sistema SKADIS IKEA - supporti utensili e mensole" loading="lazy"><img src="immagini/skadis (2).jpg" alt="Sistema SKADIS IKEA - dettaglio ganci e accessori" loading="lazy"></div><div class="txt"><h3>Accessori per SKADIS IKEA</h3><p>Supporti per utensili, mensole, ganci e organizer su misura per pannello SKADIS. PETG, stampa precisa per incastro perfetto.</p></div></article>
+        <article class="work"><div class="img-wrap"><img src="immagini/supporto apple watch (1).jpg" alt="Supporto caricatore Apple Watch - vista frontale" loading="lazy"><img src="immagini/supporto apple watch (2).jpg" alt="Supporto caricatore Apple Watch - laterale con cavo" loading="lazy"></div><div class="txt"><h3>Supporto caricatore Apple Watch</h3><p>Base da comodino per ricarica Apple Watch con passaggio cavo integrato. PLA Silk, design minimale.</p></div></article>
+        <article class="work"><div class="img-wrap"><img src="immagini/supporto controller (1).jpg" alt="Porta controller PS5 - vista frontale" loading="lazy"><img src="immagini/supporto controller (2).jpg" alt="Porta controller PS5 - vista laterale" loading="lazy"></div><div class="txt"><h3>Porta controller PS5</h3><p>Supporto da tavolo per controller DualSense. PETG, design compatto e stabile.</p></div></article>
+        <article class="work"><div class="img-wrap"><img src="immagini/logo ps5  (1).jpg" alt="Logo PS5 stampato in 3D - vista frontale" loading="lazy"><img src="immagini/logo ps5  (2).jpg" alt="Logo PS5 stampato in 3D - dettaglio" loading="lazy"></div><div class="txt"><h3>Logo PS5 per console</h3><p>Logo PlayStation 5 da applicare sulla console. PLA Silk, finitura lucida.</p></div></article>
+        <article class="work"><div class="img-wrap"><img src="immagini/addobbo personalizzato albero di natale.jpg" alt="Addobbo personalizzato albero di Natale" loading="lazy"></div><div class="txt"><h3>Addobbo personalizzato Natale</h3><p>Decorazione su misura per albero. PETG, finitura silk.</p></div></article>
+        <article class="work"><div class="img-wrap"><img src="immagini/controller ps5 (1).jpg" alt="Grip controller PS5 - vista frontale" loading="lazy"><img src="immagini/controller ps5 (2).jpg" alt="Grip controller PS5 - dettaglio texture" loading="lazy"></div><div class="txt"><h3>Grip controller PS5</h3><p>Ricambio per impugnatura rotta o personalizzazione estetica. TPU 95A, texture antiscivolo.</p></div></article>
+        <article class="work"><div class="img-wrap"><img src="immagini/gattino poligonale sdraiato.jpg" alt="Gattino poligonale sdraiato" loading="lazy"><img src="immagini/gattino poligonale.jpg" alt="Gattino poligonale in piedi" loading="lazy"></div><div class="txt"><h3>Gattini poligonali</h3><p>Modelli low-poly decorativi. PLA Matte e PLA Silk.</p></div></article>
+        <article class="work"><div class="img-wrap"><img src="immagini/porta scotch.jpg" alt="Porta scotch" loading="lazy"></div><div class="txt"><h3>Porta scotch da tavolo</h3><p>Accessorio funzionale per ufficio. PETG.</p></div></article>
+      </div>
+      <div class="cta-row"><a class="btn btn-pri" href="#richiedi">Vuoi vedere il tuo progetto qui? Richiedi una stima</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- CHI SONO -->
+<div data-page="chi-sono" data-title="Chi sono" hidden>
+  <section>
+    <div class="wrap about-grid">
+      <div>
+        <h2>Chi sono</h2>
+        <p class="about-place">GhirLab nasce a Modena, terra di motori e manifattura d'eccellenza. Lavoro a Modena e provincia, con consegna a mano; fuori zona spedisco.</p>
+      </div>
+      <div class="about-text">
+        <p><strong>GhirLab</strong> prende il nome dalla <strong>Ghirlandina</strong>, il campanile simbolo di Modena, unita a "Lab" come laboratorio. Ãˆ un omaggio a questa terra che ha fatto della meccanica di precisione, della passione per il dettaglio e della qualitÃ  costruttiva il proprio biglietto da visita nel mondo â€” dalla Motor Valley alle eccellenze artigiane.</p>
+        <p>Non Ã¨ il classico lavoretto improvvisato in cameretta, ma uno spazio di lavoro dedicato dove curo con la massima attenzione ogni fase: dalla progettazione CAD meccanica alla messa a punto della stampa, dalla scelta del materiale al controllo qualitÃ  finale. Allo stesso tempo non Ã¨ una grande azienda nÃ© una struttura ingessata: non ho catene di montaggio, non produco in serie, non ho magazzini pieni di oggetti standard.</p>
+        <p><strong>Lavoro solo su commissione.</strong> Ogni progetto nasce da una tua esigenza reale: un file che vuoi stampare, un problema da risolvere, un pezzo che non esiste e va progettato da zero. Il rapporto Ã¨ diretto, trasparente e cucito addosso a te: scegliamo insieme materiale, colore, orientamento di stampa e parametri in base a come e dove userai l'oggetto. Nessun compromesso da catalogo.</p>
+        <p>Che tu sia un appassionato che cerca un accessorio per la propria stampante, un professionista che serve un organizer tecnico per l'officina, o chiunque abbia un'idea da trasformare in oggetto concreto: qui trovi competenza tecnica, cura artigianale e la garanzia che ogni pezzo esce solo quando Ã¨ fatto come si deve.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- RICHIEDI (percorso guidato) -->
+<div data-page="richiedi" data-title="Richiedi una stima" hidden>
+  <section>
+    <div class="wrap">
+      <div class="sec-head" style="max-width:820px;margin-inline:auto"><h2>Richiedi una stima gratuita</h2><p class="lead">Ti accompagno in quattro passaggi brevi. Puoi tornare indietro quando vuoi e non ti impegna a nulla.</p></div>
+      <form class="wiz" id="form" novalidate>
+        <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+
+        <div class="pane" id="p0">
+          <h3>Da dove vuoi partire?</h3>
+          <p class="lead">Scegli la strada che ti somiglia di piÃ¹.</p>
+          <div class="opts">
+            <button type="button" class="opt" data-goal="file"><h3>Ho giÃ  il file 3D</h3><p>Carica il tuo file STL, 3MF o STEP e preparo io la stampa.</p></button>
+            <button type="button" class="opt" data-goal="aiuto"><h3>Cerco una soluzione per un'esigenza</h3><p>Spiegami cosa ti serve e dove va usato: ti consiglio materiale e fattibilitÃ  e ti invio una proposta.</p></button>
+            <button type="button" class="opt" data-goal="misura"><h3>Mi serve un pezzo su misura</h3><p>Lo progettiamo insieme partendo da misure, foto o schizzo.</p></button>
+          </div>
+        </div>
+
+        <div class="pane" id="p1" hidden>
+          <h3 id="p1t"></h3>
+          <p class="lead" id="p1l"></p>
+
+          <div data-for="aiuto">
+            <div class="row">
+              <div class="f"><label for="qa">A cosa serve?</label><select id="qa"><option value="">Scegliâ€¦</option><option value="gadget">Gadget, decorazione o regalo</option><option value="casa">Oggetto per casa</option><option value="officina">Utensile o organizer da officina</option><option value="auto">Accessorio per auto o moto</option><option value="ricambio">Ricambio o riparazione</option><option value="hobby">Hobby, modellismo o cosplay</option><option value="altro">Altro (lo scrivo qui sotto)</option></select></div>
+              <div class="f"><label for="qb">Dove starÃ ?</label><select id="qb"><option value="">Scegliâ€¦</option><option value="interno">In casa, al riparo</option><option value="esterno">Allâ€™aperto (sole, pioggia)</option><option value="caldo">Vicino a fonti di calore o in auto</option></select></div>
+            </div>
+            <div class="f"><label for="qc">Cosa deve fare?</label><select id="qc"><option value="">Scegliâ€¦</option><option value="normale">Resta fermo, nessuno sforzo</option><option value="forza">Deve reggere pesi o sforzi</option><option value="flex">Deve piegarsi o assorbire urti</option></select></div>
+            <div class="tip reco" id="reco" hidden></div>
+            <div class="f"><label for="cerco">Descrivi la tua esigenza (obbligatorio)</label><textarea id="cerco" name="cerco" maxlength="500" placeholder="Es. mi serve un supporto per fissare un sensore sotto il cruscotto dellâ€™auto, deve resistere al caldo e alle vibrazioni"></textarea><span class="err" id="e-cerco"></span><span class="err" id="e-quiz"></span><span class="hint">PiÃ¹ dettagli dai, meglio posso proporti la soluzione giusta con il materiale adatto.</span></div>
+            <div class="f"><label for="foto_contesto">Foto del contesto o dellâ€™oggetto da sostituire (facoltativo)</label><input id="foto_contesto" name="foto_contesto" type="file" multiple accept="image/*"><span class="hint">Foto di dove va montato il pezzo, o dellâ€™oggetto rotto da sostituire, aiutano a capire lâ€™esigenza.</span></div>
+          </div>
+
+          <div data-for="file">
+            <div class="f"><label for="file">Carica il tuo file 3D</label><input id="file" name="file" type="file" multiple accept=".3mf,.stl,.step,.stp,.obj"><span class="hint">Formati accettati: 3MF (consigliato, include le impostazioni di stampa), STL, STEP (.step/.stp), OBJ. Massimo 10 MB in totale.</span></div>
+            <span class="err" id="e-modello"></span>
+          </div>
+
+          <div data-for="misura">
+            <div class="f"><label for="descr">Cosa deve fare il pezzo e dove va montato?</label><textarea id="descr" name="descr" placeholder="Es. staffa per fissare un sensore sotto il cruscotto"></textarea><span class="err" id="e-descr"></span></div>
+            <div class="tip"><b>Come misurare bene</b>
+              <ul>
+                <li>Misura in millimetri, meglio con un calibro. Se non ce lâ€™hai, un righello va bene.</li>
+                <li>Segna diametri dei fori, distanze tra i fori, spessori e ingombro massimo.</li>
+                <li>Fai una foto con un righello accanto al pezzo, da piÃ¹ lati.</li>
+                <li>Uno schizzo a mano con le quote basta: foto del foglio vanno benissimo.</li>
+              </ul></div>
+            <div class="f"><label for="misure">Misure principali (in mm)</label><textarea id="misure" name="misure" placeholder="Es. foro 6 mm, distanza fori 40 mm, spessore max 5 mm"></textarea></div>
+            <div class="f"><label for="schizzo">Schizzo, foto o file (facoltativo ma utile)</label><input id="schizzo" name="schizzo" type="file" multiple accept="image/*,.pdf,.step,.stp,.stl,.3mf"></div>
+            <span class="err" id="e-misure"></span>
+          </div>
+          <div data-for="file aiuto misura" id="dimbox">
+            <div class="tip"><b>Misure del pezzo finito (facoltativo per file e aiuto, obbligatorio per su misura)</b> Il piano di stampa Ã¨ 256 Ã— 256 Ã— h256 mm: se il pezzo Ã¨ piÃ¹ grande lo divido in piÃ¹ parti da assemblare (costa un poâ€™ di piÃ¹). Se hai il file, spesso le misure si leggono dal software; altrimenti indicane una stima. <span id="dim-hint"></span></div>
+            <div class="row3">
+              <div class="f"><label for="dl">Larghezza (mm)</label><input id="dl" name="dim_l" type="number" min="1" inputmode="numeric" placeholder="Es. 120"></div>
+              <div class="f"><label for="dp">ProfonditÃ  (mm)</label><input id="dp" name="dim_p" type="number" min="1" inputmode="numeric" placeholder="Es. 80"></div>
+              <div class="f"><label for="dh">Altezza (mm)</label><input id="dh" name="dim_h" type="number" min="1" inputmode="numeric" placeholder="Es. 40"></div>
+            </div>
+            <div class="fit" id="fit"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="pl" x="10" y="10" width="100" height="100" rx="6"/><rect id="pr" x="10" y="10" width="100" height="100" rx="3"/></svg><p id="fit-t"></p></div>
+            <span class="err" id="e-dim"></span>
+          </div>
+        </div>
+
+        <div class="pane" id="p2" hidden>
+          <h3>Materiale, colore e quantitÃ </h3>
+          <p class="lead">Scegli quello che preferisci: se non sei sicuro, ti consiglio io.</p>
+          <div class="row">
+            <div class="f"><label for="materiale">Materiale</label><select id="materiale" name="materiale"><option>Consigliami tu</option><option>PLA</option><option>PETG</option><option>TPU</option><option>PLA-CF</option><option>Un altro materiale (lo scrivo nelle note)</option></select></div>
+            <div class="f"><label for="colore">Colore desiderato</label><input id="colore" name="colore" placeholder="Es. nero opaco, rossoâ€¦"></div>
+          </div>
+          <div class="row">
+            <div class="f"><label for="qta">QuantitÃ </label><input id="qta" name="qta" type="number" min="1" value="1"></div>
+            <div class="f"><label for="consegna">Consegna</label><select id="consegna" name="consegna"><option>A mano a Modena e provincia</option><option>Spedizione in Italia</option></select></div>
+          </div>
+          <div class="f"><label for="note">Note (facoltative)</label><textarea id="note" name="note" placeholder="Dimensioni, preferenze, scadenzeâ€¦"></textarea></div>
+          <div class="tip">Materiali e colori dipendono da cosa ho disponibile: prima di procedere ti confermo io la disponibilitÃ  e, se serve, ti propongo alternative. <a href="#materiali">Scopri i materiali</a></div>
+        </div>
+
+        <div class="pane" id="p3" hidden>
+          <h3>Ultimo passaggio</h3>
+          <p class="lead">Lasciami un contatto: ti rispondo io con la stima.</p>
+          <div class="row">
+            <div class="f"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="given-name"><span class="err" id="e-nome"></span></div>
+            <div class="f"><label for="contatto">Email o telefono</label><input id="contatto" name="contatto" autocomplete="off"><span class="err" id="e-contatto"></span></div>
+          </div>
+          <label class="chk" data-for="file aiuto"><input type="checkbox" id="c-lic" name="licenza"><span>Dichiaro di avere il diritto di far stampare il file fornito (licenza permette lâ€™uso richiesto).</span></label>
+          <label class="chk"><input type="checkbox" id="c-priv" name="privacy"><span>Ho letto lâ€™<a href="#privacy" target="_blank">informativa privacy</a> e accetto il trattamento dei dati per rispondere alla richiesta.</span></label>
+          <label class="chk"><input type="checkbox" id="c-term" name="termini"><span>Ho letto i <a href="#termini" target="_blank">termini di servizio</a>, le <a href="#spedizioni" target="_blank">spedizioni</a> e i <a href="#resi" target="_blank">resi e annullamenti</a>.</span></label>
+          <span class="err" id="e-chk"></span>
+          <p class="hint">Inviare la richiesta non ti impegna: potrai annullare finchÃ© la stampa non Ã¨ partita.</p>
+        </div>
+
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="btns">
+          <button class="btn btn-sec" type="button" id="back" hidden>Indietro</button>
+          <button class="btn btn-pri" type="button" id="next" hidden style="margin-left:auto">Avanti</button>
+          <button class="btn btn-pri" type="submit" id="send" hidden style="margin-left:auto">Invia la richiesta</button>
+        </div>
+      </form>
+      <div class="out" id="out" aria-live="polite" tabindex="-1"><h3 id="out-t"></h3><p id="out-p"></p></div>
+    </div>
+  </section>
+</div>
+
+<!-- PRIVACY -->
+<div data-page="privacy" data-title="Informativa privacy" hidden>
+  <section><div class="wrap prose">
+    <h2>Informativa sulla privacy</h2>
+    <p class="upd">Ultimo aggiornamento: <span data-l="aggiornato"></span>. Ai sensi degli artt. 13-14 del Regolamento (UE) 2016/679 (GDPR).</p>
+    <h3>Chi tratta i tuoi dati</h3>
+    <p>Titolare del trattamento: <span data-l="titolare"></span>, <span data-l="indirizzo"></span>. Contatto: <span data-l="email"></span>. Sono una persona fisica e non una societÃ .</p>
+    <h3>Quali dati raccolgo</h3>
+    <ul><li>Quelli che inserisci nel modulo di richiesta: nome, email o telefono, descrizione, file e foto che alleghi, preferenze di materiale, colore e consegna.</li><li>Se scegli la spedizione, lâ€™indirizzo, che ti chiedo solo dopo la conferma della stima.</li><li>Dati tecnici di navigazione (come lâ€™indirizzo IP) registrati dal fornitore di hosting per sicurezza e funzionamento del sito.</li></ul>
+    <p>Non uso strumenti di analisi o profilazione e non faccio marketing.</p>
+    <h3>PerchÃ© li uso e con quale base giuridica</h3>
+    <ul><li>Rispondere alla tua richiesta e preparare la stima: misure precontrattuali (art. 6.1.b GDPR).</li><li>Eseguire lâ€™ordine, consegnare e darti assistenza: esecuzione del contratto (art. 6.1.b).</li><li>Rispettare obblighi di legge, ad esempio contabili o fiscali (art. 6.1.c).</li></ul>
+    <h3>Per quanto tempo li conservo</h3>
+    <p>Le richieste che non diventano un ordine, fino a 12 mesi. Per gli ordini, il tempo necessario a gestirli e poi quello richiesto dalla legge. I file e le foto che mi invii li elimino a ordine concluso, salvo accordi diversi con te.</p>
+    <h3>A chi li comunico</h3>
+    <p>Solo a chi serve per darti il servizio: il servizio che inoltra i moduli (<span data-l="moduli"></span>), il fornitore di hosting del sito, il corriere se scegli la spedizione e, se necessario, consulenti per gli obblighi di legge. I dati non vengono venduti nÃ© diffusi. Alcuni fornitori possono trattare dati fuori dallâ€™Unione Europea: in tal caso solo con le garanzie previste dal GDPR, come le clausole contrattuali standard.</p>
+    <h3>I tuoi diritti</h3>
+    <p>Puoi chiedermi accesso, rettifica, cancellazione, limitazione, portabilitÃ  dei dati e opporti al trattamento (artt. 15-22 GDPR) scrivendo a <span data-l="email"></span>. Hai anche il diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">garanteprivacy.it</a>).</p>
+    <h3>Conferimento dei dati</h3>
+    <p>Fornire i dati del modulo Ã¨ facoltativo, ma senza nome, contatto e descrizione non posso risponderti. Non esistono processi decisionali automatizzati. Il sito non Ã¨ rivolto a minori di 14 anni.</p>
+    <h3>Modifiche</h3>
+    <p>Se cambio il modo in cui tratto i dati, aggiorno questa pagina e la data in alto.</p>
+  </div></section>
+</div>
+
+<!-- COOKIE -->
+<div data-page="cookie" data-title="Cookie policy" hidden>
+  <section><div class="wrap prose">
+    <h2>Cookie policy</h2>
+    <p class="upd">Ultimo aggiornamento: <span data-l="aggiornato"></span></p>
+    <h3>Cosa usa questo sito</h3>
+    <p>Questo sito non usa cookie di profilazione nÃ© di analisi statistica e non incorpora social network, mappe o servizi pubblicitari. Memorizza soltanto, nella memoria del tuo browser, la scelta di aver chiuso lâ€™avviso sui cookie: Ã¨ uno strumento tecnico, non contiene dati personali e non richiede consenso.</p>
+    <h3>Servizi e link esterni</h3>
+    <ul><li>Quando invii una richiesta, i dati passano dal servizio che inoltra i moduli (<span data-l="moduli"></span>): vedi lâ€™<a href="#privacy">informativa privacy</a>.</li></ul>
+    <h3>Come gestirli</h3>
+    <p>Puoi cancellare o bloccare i dati del sito dalle impostazioni del tuo browser.</p>
+    <h3>Se cambierÃ  qualcosa</h3>
+    <p>Se in futuro aggiungessi strumenti di analisi o marketing, ti chiederÃ² il consenso prima di attivarli e aggiornerÃ² questa pagina.</p>
+  </div></section>
+</div>
+
+<!-- TERMINI -->
+<div data-page="termini" data-title="Termini di servizio" hidden>
+  <section><div class="wrap prose">
+    <h2>Termini di servizio</h2>
+    <p class="upd">Ultimo aggiornamento: <span data-l="aggiornato"></span></p>
+    <h3>1. Chi offre il servizio</h3>
+    <p><span data-l="titolare"></span>, <span data-l="indirizzo"></span>, <span data-l="email"></span>. GhirLab Ã¨ un servizio di stampa 3D e modellazione su richiesta, offerto da un privato a persone e appassionati, senza una struttura aziendale.</p>
+    <h3>2. Come si ordina</h3>
+    <p>Mi invii la richiesta dal sito e ti rispondo con una stima: costo, tempi, materiale e colore. Lâ€™ordine Ã¨ concluso quando confermi la stima e io confermo lâ€™avvio. Le modalitÃ  di pagamento e lâ€™eventuale acconto ti vengono indicati nella stima. I prezzi sono in euro.</p>
+    <h3>3. File forniti dal cliente</h3>
+    <p>Se mi chiedi di stampare un file 3D che mi fornisci, dichiari di avere il diritto di farlo secondo la licenza dellâ€™autore (se il file Ã¨ di terzi) o di essere lâ€™autore. Posso rifiutare file con licenze che vietano lâ€™uso commerciale o che violano diritti di terzi.</p>
+    <h3>4. Progetti su misura e proprietÃ  dei file</h3>
+    <p>I progetti che disegno per te restano di mia proprietÃ  e coperti dal mio diritto dâ€™autore. Ricevi lâ€™oggetto fisico, non i file: non consegno file CAD o 3D (STEP, STL, 3MF e simili) dei miei progetti. Il pezzo Ã¨ per tuo uso personale e non puoi riprodurlo o farlo riprodurre. Una cessione dei file Ã¨ possibile solo con un accordo scritto.</p>
+    <h3>5. Materiali, colori e tolleranze</h3>
+    <p>La stampa FDM ha caratteristiche proprie: linee di strato visibili, piccole differenze di colore tra schermo e realtÃ , tolleranze dimensionali ridotte ma non nulle. Non sono difetti. Ti consiglio il materiale piÃ¹ adatto allâ€™uso che mi descrivi, ma la scelta finale Ã¨ tua. I pezzi non sono adatti a usi dove un cedimento metterebbe a rischio le persone (sicurezza, uso medico, parti portanti critiche).</p>
+    <h3>6. Cosa non stampo</h3>
+    <p>Armi o parti di armi, oggetti illeciti o pericolosi, e file che violano marchi, brevetti o diritti dâ€™autore.</p>
+    <h3>7. Tempi</h3>
+    <p>I tempi indicati nella stima sono previsioni. Ti avviso se cambiano. La spedizione dipende anche dal corriere.</p>
+    <h3>8. Annullamenti, acconti e resi</h3>
+    <p>Le regole sono nella pagina <a href="#resi">Resi e annullamenti</a>, che fa parte di questi termini. Per la consegna vedi <a href="#spedizioni">Spedizioni</a>.</p>
+    <h3>9. ResponsabilitÃ </h3>
+    <p>Rispondo dei danni nei limiti previsti dalla legge. Nulla di quanto scritto qui limita i diritti che la legge ti riconosce come consumatore.</p>
+    <h3>10. Legge applicabile e modifiche</h3>
+    <p>Si applica la legge italiana. Se modifico questi termini, valgono per gli ordini successivi alla modifica.</p>
+  </div></section>
+</div>
+
+<!-- SPEDIZIONI -->
+<div data-page="spedizioni" data-title="Spedizioni" hidden>
+  <section><div class="wrap prose">
+    <h2>Spedizioni e consegna</h2>
+    <p class="upd">Ultimo aggiornamento: <span data-l="aggiornato"></span></p>
+    <h3>Consegna a mano</h3>
+    <p>A Modena e provincia puoi ritirare o ricevere il pezzo a mano: concordiamo insieme luogo e orario.</p>
+    <h3>Spedizione</h3>
+    <ul><li>Spedisco in tutta Italia con corriere. Per altri Paesi, scrivimi.</li><li>Il costo ti viene indicato nella stima, prima della conferma.</li><li>Spedisco dopo aver ricevuto il pagamento e ti mando il codice di tracciamento, se disponibile.</li><li>Imballo i pezzi con cura per ridurre il rischio di danni.</li></ul>
+    <h3>Tempi</h3>
+    <p>Alla stampa si aggiunge il tempo del corriere, che non dipende da me. Le date sono indicative.</p>
+    <h3>Se il pacco arriva danneggiato</h3>
+    <p>Scrivimi il prima possibile con foto dellâ€™imballo e del pezzo. Per i danni da trasporto conviene farlo entro 48 ore, perchÃ© serve per aprire la pratica con il corriere; i tuoi diritti di legge restano comunque validi.</p>
+  </div></section>
+</div>
+
+<!-- RESI E ANNULLAMENTI -->
+<div data-page="resi" data-title="Resi e annullamenti" hidden>
+  <section><div class="wrap prose">
+    <h2>Resi e annullamenti</h2>
+    <p class="upd">Ultimo aggiornamento: <span data-l="aggiornato"></span></p>
+    <h3>Puoi annullare finchÃ© non ho stampato</h3>
+    <p>FinchÃ© il pezzo non Ã¨ stato stampato o mandato in stampa puoi annullare lâ€™ordine scrivendomi, senza nessun costo. Quando la stampa Ã¨ partita, materiale e macchina sono giÃ  impegnati e non Ã¨ piÃ¹ possibile annullare.</p>
+    <h3>Progetti su misura e acconto</h3>
+    <p>Per i pezzi progettati da zero ti chiedo un acconto, il cui importo ti indico nella stima in base al tipo di progetto. Lâ€™acconto copre il lavoro di progettazione giÃ  svolto: se annulli dopo che ho iniziato a progettare, lo trattengo per questo motivo. Se annulli prima che io abbia iniziato, ti viene restituito.</p>
+    <h3>Resi</h3>
+    <p>Ogni pezzo viene realizzato apposta per te, con il file, il materiale e il colore che hai scelto. Per questo non accetto resi nÃ© per i progetti su misura nÃ© per le stampe su file forniti dal cliente, quando il pezzo Ã¨ conforme a quanto ordinato, di buona qualitÃ  e senza difetti: li ho realizzati e spediti a mie spese e non posso rivenderli. Per i beni su misura o chiaramente personalizzati la legge esclude il diritto di recesso (art. 59 del Codice del Consumo).</p>
+    <h3>Se câ€™Ã¨ un problema</h3>
+    <p>Se il pezzo arriva rotto, difettoso o diverso da quanto ordinato, scrivimi con delle foto: lo ristampo, lo sostituisco o ti rimborso. La garanzia di conformitÃ  prevista dalla legge per i consumatori resta valida.</p>
+    <h3>Cosa non Ã¨ un difetto</h3>
+    <ul><li>Linee di strato e piccoli segni tipici della stampa FDM.</li><li>Lievi differenze di colore rispetto allo schermo.</li><li>Scelte di materiale fatte da te dopo il mio consiglio, se poi lâ€™uso era diverso da quello descritto.</li></ul>
+    <h3>Come contattarmi</h3>
+    <p>Scrivi a <span data-l="email"></span> indicando il tuo nome e cosa hai ordinato.</p>
+  </div></section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>GhirLab</h4>
+        <p>Tu pensi, io stampo. Un laboratorio personale di stampa 3D e modellazione CAD su richiesta, tra appassionati e privati.</p>
+        <p style="margin-top:10px">Zona operativa: <span id="zona"></span>, con consegna a mano; spedizione disponibile.</p>
+      </div>
+      <div><h4>Il sito</h4><ul>
+        <li><a href="#come-funziona">Come funziona</a></li><li><a href="#materiali">Materiali</a></li><li><a href="#lavori">Lavori</a></li><li><a href="#chi-sono">Chi sono</a></li><li><a href="#richiedi">Richiedi una stima</a></li></ul></div>
+      <div><h4>Informazioni legali</h4><ul>
+        <li><a href="#termini">Termini di servizio</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#cookie">Cookie</a></li><li><a href="#spedizioni">Spedizioni</a></li><li><a href="#resi">Resi e annullamenti</a></li></ul></div>
+    </div>
+    <p class="legal">Servizio offerto da <span data-l="titolare"></span>, <span data-l="indirizzo"></span>. Servizio tra privati e appassionati, non una struttura commerciale. Costi e tempi sono sempre concordati prima della stampa.</p>
+  </div>
+</footer>
+
+<div class="banner" id="banner" hidden><p>Questo sito usa solo strumenti tecnici e non ti traccia. <a href="#cookie">Dettagli</a></p><button class="btn btn-pri btn-sm" id="ok" type="button">Ho capito</button></div>
+
+<script>
+/* ====== MODIFICA QUI ====== */
+const CONFIG = {
+  // Le richieste del modulo arrivano alla tua email tramite FormSubmit (gratuito, senza account).
+  // 1) Fai un invio di prova dal sito: ti arriva un'email di attivazione, confermala.
+  // 2) Poi FormSubmit ti manda un alias casuale: incollalo in formAlias, cosÃ¬ l'email non compare piÃ¹ nel codice.
+  formAlias: 'c1297d31822645ff94fb126f1589b6c1',
+  mail: 'Z2hpcmxhYjA1OUBnbWFpbC5jb20=', // email di destinazione, codificata
+  zona: 'Modena e provincia',
+  // Dati mostrati nelle pagine legali. L'email si vede solo cliccando su "mostra l'email".
+  legal: {
+    titolare: 'GhirLab',
+    indirizzo: 'San Prospero, Modena',
+
+    moduli: 'FormSubmit (formsubmit.co)',
+    aggiornato: 'dicembre 2026'
+  }
+};
+/* ========================== */
+
+const $ = s => document.querySelector(s);
+const el = (t, o = {}, ...k) => { const e = document.createElement(t); Object.assign(e, o); e.append(...k); return e; };
+$('#zona').textContent = CONFIG.zona;
+document.querySelectorAll('[data-l]').forEach(e => {
+  if (e.dataset.l === 'email') {
+    const b = el('button', {type: 'button', className: 'rvl', textContent: 'mostra lâ€™email'});
+    b.onclick = () => { const m = atob(CONFIG.mail); b.replaceWith(el('a', {href: 'mailto:' + m, textContent: m})); };
+    e.replaceWith(b); return;
+  }
+  const v = CONFIG.legal[e.dataset.l] || ''; e.textContent = v;
+  if (v.startsWith('[')) e.classList.add('todo');
+});
+
+// ---- pagine ----
+const pages = [...document.querySelectorAll('[data-page]')];
+function route() {
+  const id = (location.hash || '#home').slice(1);
+  const p = pages.find(x => x.dataset.page === id) || pages[0];
+  pages.forEach(x => x.hidden = x !== p);
+  document.title = p.dataset.title + ' Â· GhirLab';
+  document.querySelectorAll('.links a').forEach(a => a.getAttribute('href') === '#' + p.dataset.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#links').classList.remove('open'); $('#burger').setAttribute('aria-expanded', false);
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route); route();
+$('#burger').addEventListener('click', () => $('#burger').setAttribute('aria-expanded', $('#links').classList.toggle('open')));
+
+// avviso cookie (solo strumenti tecnici)
+try { if (!localStorage.getItem('ghirlab-ok')) $('#banner').hidden = false; } catch (_) { $('#banner').hidden = false; }
+$('#ok').onclick = () => { try { localStorage.setItem('ghirlab-ok', '1'); } catch (_) {} $('#banner').hidden = true; };
+
+// esempio di stima animato
+(function () {
+  const li = [...document.querySelectorAll('.track li')], bar = $('.bar i');
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { li.forEach(x => x.classList.add('on')); bar.style.width = '100%'; return; }
+  let n = 0;
+  setInterval(() => {
+    if (n > li.length + 1) { n = 0; li.forEach(x => x.classList.remove('on')); }
+    else if (n > 0 && n <= li.length) li[n - 1].classList.add('on');
+    bar.style.width = Math.min(n, li.length) / li.length * 100 + '%';
+    n++;
+  }, 1300);
+})();
+
+// ---- percorso guidato ----
+const form = $('#form'), out = $('#out'), panes = [...form.querySelectorAll('.pane')], prog = [...form.querySelectorAll('.prog i')];
+const TITOLI = {
+  file: ['Il tuo file 3D', 'Carica il file STL, 3MF o STEP: controllo la fattibilitÃ  e ti mando la stima.'],
+  aiuto: ['La tua esigenza', 'Rispondi a tre domande e descrivi cosa ti serve: ti consiglio materiale e ti invio una proposta.'],
+  misura: ['Raccontami il pezzo', 'PiÃ¹ misure e dettagli mi dai, meglio lo progetto. Uno schizzo o foto valgono piÃ¹ di mille parole.']
+};
+let goal = '', step = 0;
+function show(n) {
+  step = n; panes.forEach((p, i) => p.hidden = i !== n); prog.forEach((d, i) => d.classList.toggle('on', i <= n));
+  $('#back').hidden = n === 0; $('#next').hidden = n === 0 || n === 3; $('#send').hidden = n !== 3;
+}
+function setGoal(g) {
+  goal = g;
+  form.querySelectorAll('.opt[data-goal]').forEach(b => b.setAttribute('aria-pressed', b.dataset.goal === g));
+  form.querySelectorAll('[data-for]').forEach(b => b.hidden = !b.dataset.for.split(' ').includes(g));
+  $('#p1t').textContent = TITOLI[g][0]; $('#p1l').textContent = TITOLI[g][1];
+  show(1);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-goal]'); if (b) setGoal(b.dataset.goal); });
+$('#back').onclick = () => show(step - 1);
+show(0);
+
+// consiglio materiale (solo per percorso "aiuto")
+function reco() {
+  const u = $('#qa').value, d = $('#qb').value, f = $('#qc').value, box = $('#reco');
+  if (!u || !d || !f) { box.hidden = true; return; }
+  let m, why;
+  if (f === 'flex') { m = 'TPU'; why = 'Ã¨ gommoso e flessibile, ideale per parti che si piegano o assorbono urti.'; }
+  else if (d !== 'interno' || (f === 'forza' && d !== 'interno')) { m = 'PETG'; why = 'regge meglio di PLA a caldo, umiditÃ  e urti.'; }
+  else if (f === 'forza') { m = 'PLA-CF'; why = 'Ã¨ molto rigido e leggero, con finitura opaca: adatto a pezzi che non devono piegarsi.'; }
+  else { m = 'PLA'; why = 'Ã¨ facile da stampare, ha dettagli fini e tanti colori: perfetto per oggetti da interno.'; }
+  box.replaceChildren(el('b', {textContent: 'Ti consiglio il ' + m}), el('span', {textContent: ': ' + why + ' Ti manderÃ² una proposta con la stima.'}));
+  box.hidden = false; $('#materiale').value = m;
+}
+['qa', 'qb', 'qc'].forEach(id => $('#' + id).addEventListener('change', reco));
+$('#cerco').addEventListener('input', reco);
+
+// controlli automatici: misure sul piano, invio
+const BED = 256;
+const dims = () => ['dl', 'dp', 'dh'].map(id => +$('#' + id).value || 0);
+function partsCount() { const d = dims(); return d.every(Boolean) ? d.reduce((n, x) => n * Math.ceil(x / BED), 1) : 1; }
+function fit() {
+  const [l, p, h] = dims(), box = $('#fit'), t = $('#fit-t'), r = $('#pr');
+  if (!l || !p || !h) {
+    box.dataset.s = '';
+    r.style.transform = 'scale(0)';
+    if (goal === 'misura') {
+      t.textContent = 'Inserisci le tre misure e ti dico subito se il pezzo sta sul piano di stampa (obbligatorio per pezzi su misura).';
+    } else {
+      t.textContent = 'Facoltativo: se conosci le misure, vedrai se il pezzo sta in un unico piano di stampa (256Ã—256Ã—256 mm).';
+    }
+    $('#dim-hint').textContent = goal === 'misura' ? ' (obbligatorio)' : ' (facoltativo)';
+    return;
+  }
+  $('#dim-hint').textContent = '';
+  r.style.transform = 'scale(' + Math.min(l / BED, 1.15) + ',' + Math.min(p / BED, 1.15) + ')';
+  const n = partsCount();
+  if (n > 1) { box.dataset.s = 'big'; t.textContent = 'Il pezzo Ã¨ piÃ¹ grande del piano di stampa (256 mm per lato): lo divido in almeno ' + n + ' parti da assemblare. La stima terrÃ  conto del lavoro in piÃ¹.'; }
+  else if (Math.max(l, p, h) >= 240) { box.dataset.s = 'warn'; t.textContent = 'Ci sta, ma Ã¨ al limite: potrebbe servire orientarlo in modo particolare.'; }
+  else { box.dataset.s = 'ok'; t.textContent = 'Perfetto: il pezzo sta sul piano di stampa.'; }
+}
+['dl', 'dp', 'dh'].forEach(id => $('#' + id).addEventListener('input', fit));
+fit();
+
+function valida1() {
+  const files = [...form.querySelectorAll('[data-for]:not([hidden]) input[type=file]')].some(i => i.files.length);
+  const d = dims().every(Boolean);
+  // Misure obbligatorie solo per "misura"
+  if (goal === 'misura') {
+    $('#e-dim').textContent = d ? '' : 'Inserisci le tre misure del pezzo in millimetri.';
+  } else {
+    $('#e-dim').textContent = '';
+  }
+  let ok = (goal === 'misura') ? d : true;
+  if (goal === 'misura') {
+    const a = ck('descr', 'Dimmi cosa deve fare il pezzo.');
+    const m = !!($('#misure').value.trim() || files);
+    $('#e-misure').textContent = m ? '' : 'Aggiungi le misure principali o uno schizzo/foto: mi servono per progettare bene.';
+    return a && m && ok;
+  }
+  if (goal === 'aiuto') {
+    const q = ['qa', 'qb', 'qc'].every(id => $('#' + id).value);
+    $('#e-quiz').textContent = q ? '' : 'Rispondi alle tre domande: servono per consigliarti bene.';
+    const c = ck('cerco', 'Descrivi la tua esigenza.');
+    ok = ok && q && c;
+  }
+  if (goal === 'file') {
+    const f = !!files;
+    $('#e-modello').textContent = f ? '' : 'Carica almeno un file 3D (STL, 3MF, STEP, OBJ).';
+    ok = ok && f;
+  }
+  return ok;
+}
+
+async function invia(f, testo) {
+  const btn = #send; btn.disabled = true; btn.textContent = 'Invio in corso…';
+  for (const [k, v] of [...f]) if (v instanceof File ? !v.size : v === '') f.delete(k);
+  const files = [...f.values()].filter(v => v instanceof File);
+  const hasFiles = files.length > 0;
+  f.append('riepilogo', testo);
+  // Campi Web3Forms
+  f.append('access_key', '4e77d823-8ef8-477b-8efa-423f9160fe08');
+  f.append('subject', 'Nuova richiesta GhirLab');
+
+  try {
+    if (files.reduce((s, x) => s + x.size, 0) > 10 * 1024 * 1024) throw new Error('size');
+
+    if (hasFiles) {
+      // CON FILE: usa iframe nascosto (Web3Forms non supporta AJAX affidabile con multipart/file)
+      await inviaViaIframe(f, btn);
+    } else {
+      // SENZA FILE: AJAX diretto (veloce, leggibile risposta JSON)
+      await inviaViaFetch(f, btn);
+    }
+
+    form.reset(); goal = ''; show(0); fit();
+    form.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    say('Richiesta inviata', 'Grazie! Ho ricevuto tutto: ti rispondo appena posso, al contatto che hai lasciato, con la stima.');
+  } catch (err) {
+    const msg = err.message === 'size'
+      ? 'I file superano i 10 MB in totale: invia solo quelli indispensabili (meglio il 3MF) e riprova.'
+      : err.name === 'AbortError'
+        ? 'Timeout: il server non ha risposto in tempo (15s). Riprova.'
+        : Invio fallito: . Riprova tra poco — i dati del modulo sono ancora qui.;
+    say('Invio non riuscito', msg, true);
+  } finally { btn.disabled = false; btn.textContent = 'Invia la richiesta'; }
+}
+
+// AJAX per invio SENZA file (veloce, risposta JSON leggibile)
+async function inviaViaFetch(f, btn) {
+  btn.textContent = 'Invio…';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  const r = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    body: f,
+    signal: controller.signal
+  });
+  clearTimeout(timeout);
+  const data = await r.json();
+  if (!r.ok || data.success === false) throw new Error(data.message || HTTP );
+}
+
+// Iframe nascosto per invio CON file (Web3Forms richiede form submit classico per multipart)
+function inviaViaIframe(f, btn) {
+  return new Promise((resolve, reject) => {
+    btn.textContent = 'Invio file…';
+    const iframe = document.createElement('iframe');
+    iframe.name = 'web3forms-iframe-' + Date.now();
+    iframe.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;';
+    document.body.appendChild(iframe);
+
+    const formEl = document.createElement('form');
+    formEl.method = 'POST';
+    formEl.action = 'https://api.web3forms.com/submit';
+    formEl.target = iframe.name;
+    formEl.enctype = 'multipart/form-data';
+    formEl.style.display = 'none';
+
+    // Copia tutti i campi FormData nel form (eccetto i file)
+    for (const [key, value] of f.entries()) {
+      if (value instanceof File) continue;
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = value;
+      formEl.appendChild(input);
+    }
+    document.body.appendChild(formEl);
+
+    // Per i file, clona gli input file originali dal DOM
+    ['file', 'foto_contesto', 'schizzo'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.files.length) {
+        const clone = el.cloneNode(true);
+        formEl.appendChild(clone);
+      }
+    });
+
+    let resolved = false;
+    const safetyTimeout = setTimeout(() => {
+      if (!resolved) {
+        resolved = true;
+        cleanup();
+        reject(new Error('Timeout invio file (20s)'));
+      }
+    }, 20000);
+
+    iframe.onload = () => {
+      if (resolved) return;
+      try {
+        // Tenta di leggere la risposta dell'iframe
+        const doc = iframe.contentDocument || iframe.contentWindow.document;
+        const text = doc.body ? doc.body.innerText : '';
+        // Web3Forms risponde con JSON o HTML di conferma
+        if (text.includes('success') || text.includes('inviato') || text.includes('grazie') || text.includes('received') || text.includes('message')) {
+          resolved = true;
+          clearTimeout(safetyTimeout);
+          cleanup();
+          resolve();
+        } else if (text.includes('error') || text.includes('failed') || text.includes('errore') || text.includes('403') || text.includes('500')) {
+          resolved = true;
+          clearTimeout(safetyTimeout);
+          cleanup();
+          reject(new Error('Errore server: ' + text.slice(0, 200)));
+        } else {
+          // Risposta ambigua: assumiamo successo dopo 2s safety
+          setTimeout(() => {
+            if (!resolved) {
+              resolved = true;
+              clearTimeout(safetyTimeout);
+              cleanup();
+              resolve();
+            }
+          }, 2000);
+        }
+      } catch (e) {
+        // Cross-origin: non possiamo leggere, assumiamo successo dopo safety
+        setTimeout(() => {
+          if (!resolved) {
+            resolved = true;
+            clearTimeout(safetyTimeout);
+            cleanup();
+            resolve();
+          }
+        }, 2000);
+      }
+    };
+
+    function cleanup() {
+      try { iframe.remove(); } catch(_) {}
+      try { formEl.remove(); } catch(_) {}
+    }
+
+    formEl.submit();
+  });
+}
+
+// animazione all'ingresso degli elementi// animazione all'ingresso degli elementi
+(function () {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll('.step,.mat,.opt,.work,.card-lg,.sec-head,.track').forEach(n => {
+    n.classList.add('rev'); n.style.animationDelay = (Array.from(n.parentNode.children).indexOf(n) % 4) * 80 + 'ms'; io.observe(n);
+  });
+})();
+
+// swipe per galleria immagini multi-foto (mobile)
+(function () {
+  const wraps = document.querySelectorAll('.work .img-wrap:has(img:nth-child(2))');
+  wraps.forEach(wrap => {
+    let startX = 0, current = 0, imgs = wrap.querySelectorAll('img');
+    if (imgs.length < 2) return;
+
+    wrap.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive: true});
+    wrap.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) {
+        current = dx < 0 ? (current + 1) % imgs.length : (current - 1 + imgs.length) % imgs.length;
+        imgs.forEach((img, i) => {
+          img.style.opacity = i === current ? '1' : '0';
+          img.style.zIndex = i === current ? '1' : '0';
+        });
+      }
+    }, {passive: true});
+  });
+})();
+
+// validazione
+function bad(id, msg) { const e = $('#e-' + id); if (e) e.textContent = msg; return false; }
+function ck(id, m) { const e = $('#' + id), ko = !e.value.trim(); $('#e-' + id).textContent = ko ? m : ''; e.setAttribute('aria-invalid', ko); return !ko; }
+function valida(n) {
+  if (n === 3) {
+    const a = ck('nome', 'Scrivi il tuo nome.'), b = ck('contatto', 'Lasciami unâ€™email o un numero di telefono.');
+    const c = $('#c-priv').checked && $('#c-term').checked && (goal === 'misura' || $('#c-lic').checked);
+    $('#e-chk').textContent = c ? '' : 'Per inviare devi spuntare le conferme qui sopra.';
+    return a && b && c;
+  }
+  return true;
+}
+$('#next').onclick = () => { if (step === 1 ? valida1() : valida(step)) show(step + 1); };
+form.addEventListener('submit', e => {
+  e.preventDefault(); if (!valida(3)) return;
+  const f = new FormData(form), g = k => String(f.get(k) || '').trim();
+  const righe = ['Nuova richiesta di stima', '',
+    'Tipo: ' + {file: 'File 3D fornito', aiuto: 'Consulenza per esigenza', misura: 'Pezzo su misura'}[goal],
+    'Nome: ' + g('nome'), 'Contatto: ' + g('contatto'),
+    'Materiale: ' + g('materiale'), 'Colore: ' + (g('colore') || 'nessuna preferenza'),
+    'QuantitÃ : ' + g('qta'), 'Consegna: ' + g('consegna')];
+  righe.push('Misure del pezzo (L Ã— P Ã— A mm): ' + g('dim_l') + ' Ã— ' + g('dim_p') + ' Ã— ' + g('dim_h'), 'Parti stimate in base al piano di stampa: ' + partsCount());
+  if (goal === 'aiuto') righe.push('Uso: ' + ['qa', 'qb', 'qc'].map(id => $('#' + id).selectedOptions[0].text).join(' / '));
+  if (g('cerco')) righe.push('Esigenza: ' + g('cerco'));
+  if (g('foto_contesto')) righe.push('Foto contesto allegate: sÃ¬');
+  if (g('descr')) righe.push('', 'Descrizione:', g('descr'));
+  if (g('misure')) righe.push('', 'Misure (mm):', g('misure'));
+  if (g('note')) righe.push('', 'Note:', g('note'));
+  invia(f, righe.join('\n'));
+});
+['nome', 'contatto', 'descr'].forEach(id => $('#' + id).addEventListener('input', () => { $('#e-' + id).textContent = ''; $('#' + id).removeAttribute('aria-invalid'); }));
+
+function say(t, p, ko) {
+  $('#out-t').textContent = t; $('#out-p').textContent = p;
+  out.classList.toggle('bad', !!ko); out.classList.add('show');
+  out.scrollIntoView({behavior: 'smooth', block: 'nearest'}); out.focus({preventScroll: true});
+}
+</script>
+</body>
+</html>
+
+
